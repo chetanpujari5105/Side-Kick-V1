@@ -103,9 +103,9 @@ test('(d) GET and HEAD /download/mac answer 302 to the verified asset (the Verce
 });
 
 test('(e) the Android note appears exactly once on the form and once on the result page', async () => {
-  const note = "Android: join the Google Play test, we'll email you the link.";
+  const note = "Tick this only to join the Android test builds; we add your Google account to the test list.";
   const p = page();
-  const shown = (s) => s.split(note).length - 1 + s.split(note.replace("'", "\\'")).length - 1;
+  const esc = note.replace("'", "\\'"), shown = (s) => s.split(note).length - 1 + (esc === note ? 0 : s.split(esc).length - 1);
   assert.equal(shown(p), 1, 'the page source holds the form note once');
   assert.equal(shown(formBlock()), 1, 'on the form, under the Android box');
   const res = resultBlock();

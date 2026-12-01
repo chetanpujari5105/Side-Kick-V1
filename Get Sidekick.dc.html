@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="Sidekick">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Get Sidekick">
-<meta property="og:description" content="Get the free Sidekick public beta for Apple silicon Macs: the download starts right away. Android 10 or later through the Google Play test."><!--AUTOMATED{--><meta name="description" content="Get the free Sidekick public beta for Apple silicon Macs: the download starts right away. Android 10 or later through the Google Play test."><!--}AUTOMATED-->
+<meta property="og:description" content="Get the free Sidekick public beta for Apple silicon Macs: the download starts right away. Android 10 or later from Google Play."><!--AUTOMATED{--><meta name="description" content="Get the free Sidekick public beta for Apple silicon Macs: the download starts right away. Android 10 or later from Google Play."><!--}AUTOMATED-->
 <!-- PLACEHOLDER: og:image must become an absolute URL (https://<domain>/icons/og-image.png) once the domain is set -->
 <meta property="og:image" content="icons/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -158,8 +158,9 @@ a:hover{color:#3A22B8;}
       <div style="display:flex;flex-direction:column;gap:12px;">
         <label style="display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;cursor:pointer;min-height:44px;">
           <input id="f-android" type="checkbox" ref="{{ andRef }}" checked="{{ v.android }}" onChange="{{ on.android }}" disabled="{{ busyBool }}" style="width:22px;height:22px;margin:1px 0 0;accent-color:#5B3DF5;flex:none;">
-          <span>I also want the Android app. <span style="color:#55526B;">(optional)</span> <span id="h-android" style="display:block;font-size:14.5px;color:#55526B;">Android: join the Google Play test, we'll email you the link.</span></span>
+          <span>I also want the Android app. <span style="color:#55526B;">(optional)</span> <span id="h-android" style="display:block;font-size:14.5px;color:#55526B;">Tick this only to join the Android test builds; we add your Google account to the test list.</span></span>
         </label>
+        <p style="margin:0;font-size:16px;line-height:1.5;">Android app: <a href="https://play.google.com/store/apps/details?id=com.chetan.connectsuite&amp;pcampaignid=web_share" rel="noopener noreferrer" style="font-weight:600;color:#5B3DF5;">Get it on Google Play</a></p>
         <sc-if value="{{ v.android }}">
           <div style="display:grid;grid-template-columns:{{ pairCols }};gap:20px;padding-left:34px;">
             <div style="display:flex;flex-direction:column;gap:8px;">

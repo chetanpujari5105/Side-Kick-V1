@@ -71,10 +71,11 @@ test('claims match the one-click flow in automated mode (Android by Play test in
   const home = automated('Home.dc.html'), sup = automated('Support.dc.html');
   assert.ok(!home.includes('If you were invited, the person who invited you sends you a private download link and your beta token.'), 'Home call to action');
   const ANDROID = 'by invitation through Google Play testing';
-  assert.ok(home.includes(ANDROID) && sup.includes(ANDROID), 'Android wording');
+  assert.ok(home.includes(ANDROID) && sup.includes(ANDROID), 'Android wording (the fallback while releases.json has no storeUrl)');
+  assert.ok(home.includes('>Get it on Google Play</a>') && home.includes('The Android app is on Google Play.'), 'Home: the public Google Play button');
   assert.ok(!/beta token|asks for a token/i.test(home), 'Home: Mac 2.0.2 asks for no token');
   assert.ok(!/Enter your beta token|Paste token|A beta token|S\('5\./.test(sup), 'Support setup: no token step, four steps');
-  for (const s of ['(!manual && "No. There\'s nothing to sign in to in either app. For the beta you fill in a short form: the Mac app downloads right away. Android',
+  for (const s of ['(!manual && "No. There\'s nothing to sign in to in either app. For the beta you fill in a short form: the Mac app downloads right away. The Android app is on Google Play.',
     "(!invite && '— the Mac app from the Get Sidekick form (it downloads right away). ' + androidLine)", "S('4. Pair your phone'", "Only builds before 2.0.2 do. Download the current build from the Get Sidekick form"])
     assert.ok(home.includes(s) || sup.includes(s), s);
   assert.ok(!/\b(25|50) (people|places|testers|spots)\b/.test(home + sup), 'no beta size number');

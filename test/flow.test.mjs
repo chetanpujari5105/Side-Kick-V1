@@ -148,8 +148,8 @@ test('download: no session → 401 for fetch, 303 to the Download page for a bro
   assert.equal((await h.call('GET', '/api/download/mac/x64', { cookie })).status, 404);
   assert.equal((await h.call('GET', '/api/download/mac', { cookie })).status, 404);
   const a = await h.call('GET', '/api/download/android', { cookie });
-  assert.equal(a.status, 404);
-  assert.equal((await a.json()).error, 'NOT_AVAILABLE');
+  assert.equal(a.status, 302, 'Android goes to the public Google Play listing (releases.json storeUrl)');
+  assert.equal(a.headers.get('location'), (await import('../data/releases.json', { with: { type: 'json' } })).default.android.storeUrl);
   assert.equal((await h.call('GET', '/api/download/windows/x64', { cookie })).status, 404);
   assert.equal(h.repo.debugCount('downloads'), 0);
 });
