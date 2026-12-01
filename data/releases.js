@@ -1,20 +1,20 @@
 // GENERATED from data/releases.json by scripts/data-sync.mjs; do not edit by hand.
-// Release facts: 2.0.2, Apple silicon (arm64) only. Size and SHA-256 stay null until the staged DMG exists.
+// Release facts: 2.1.1, Apple silicon (arm64) only. Size and SHA-256 stay null until the staged DMG exists.
 window.SK_RELEASES = {
-  "version": "2.0.2",
+  "version": "2.1.1",
   "mac": {
     "minOS": "macOS 11.0 (Big Sur) or later",
     "betaDriveUrl": "https://drive.google.com/drive/folders/1dKfJlOaXiSCCwgYlXflQ8HTDWv8lIbhL",
     "builds": {
       "arm64": {
         "label": "Apple silicon",
-        "file": "Sidekick-2.0.2-arm64.dmg",
-        "bytes": 121677045,
-        "sha256": "a7de5d28b56be39d92d9d2e55ed1976171772bd6470081649b9690911d4fb5b2"
+        "file": "Sidekick-2.1.1-arm64.dmg",
+        "bytes": 121776792,
+        "sha256": "607bbc97d707fc23bad06396bfa6e0606bc668bef567e6ba6471af65794bc255"
       }
     },
     "installSteps": [
-      "Open Sidekick-2.0.2-arm64.dmg and drag Sidekick into Applications.",
+      "Open Sidekick-2.1.1-arm64.dmg and drag Sidekick into Applications.",
       "Open Sidekick from Applications. macOS says it could not verify the app, because this beta isn't notarized by Apple yet. Choose Done.",
       "Open System Settings › Privacy & Security, scroll to the message about Sidekick, click Open Anyway and enter your Mac password, then click Open Anyway again in the dialog that follows. You only do this once. Never turn off Gatekeeper: nothing here needs it.",
       "Sidekick shows a short note that macOS may ask for your Mac password. Click Continue. If macOS then asks to use “Sidekick Safe Storage” in your keychain, enter your password and click Always Allow. That is where Sidekick keeps the key your phone knows this Mac by.",
@@ -27,6 +27,19 @@ window.SK_RELEASES = {
     "playTestUrl": "https://play.google.com/apps/internaltest/4700743324703460563"
   },
   "changelog": [
+    {
+      "version": "2.1.1",
+      "date": "1 December 2026",
+      "items": [
+        "Free public build with no access token.",
+        "A simpler menu bar: your phone's name, Stop Mirroring and Clipboard Sync.",
+        "A link-health status pill and guided reconnect when the phone can't be reached.",
+        "Send progress with speed and time left, and a Transfers list with cancel, reorder and pause.",
+        "A full-window photo viewer, multi-select with Save to Mac, and dragging several files to Finder.",
+        "Clipboard search, recording the mirror to a file, and notifications grouped by app.",
+        "An interrupted file copy of up to 64 MB resumes instead of starting again."
+      ]
+    },
     {
       "version": "2.0.2",
       "date": "11 November 2026",
