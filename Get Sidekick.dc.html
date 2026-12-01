@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="Sidekick">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Get Sidekick">
-<meta property="og:description" content="Get the Sidekick beta for Macs with Apple silicon: the download starts right away. Android 10 or later through the Google Play test."><!--AUTOMATED{--><meta name="description" content="Get the Sidekick beta for Macs with Apple silicon: the download starts right away. Android 10 or later through the Google Play test."><!--}AUTOMATED-->
+<meta property="og:description" content="Get the free Sidekick public beta for Apple silicon Macs: the download starts right away. Android 10 or later through the Google Play test."><!--AUTOMATED{--><meta name="description" content="Get the free Sidekick public beta for Apple silicon Macs: the download starts right away. Android 10 or later through the Google Play test."><!--}AUTOMATED-->
 <!-- PLACEHOLDER: og:image must become an absolute URL (https://<domain>/icons/og-image.png) once the domain is set -->
 <meta property="og:image" content="icons/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -368,7 +368,7 @@ class Component extends DCLogic {
     return {
       cols: wide ? 'minmax(0,5fr) minmax(0,7fr)' : 'minmax(0,1fr)', leftPad: wide ? '40px' : '0', pairCols: this.state.w >= 640 ? '1fr 1fr' : '1fr',
       reassure: ['No account to create — in this form or in the apps.', 'The phone-to-Mac connection never goes through us.', mocks ? 'The person who invited you sends you a private download link.' : 'The next page has the download and three install steps.'],
-      intro: mocks ? 'Sidekick is in a small invited beta. If you were invited, the person who invited you sends you a private download link.' : 'For Macs with Apple silicon (M1 or later). Your name, your email and one tick: the Mac app downloads right away.',
+      intro: mocks ? 'Sidekick is in a small invited beta. If you were invited, the person who invited you sends you a private download link.' : 'A free public beta for Apple silicon Macs (M1 or later), not yet notarized by Apple. Your name, your email and one tick: the Mac app downloads right away.',
       purpose: mocks ? 'Sidekick is in a small invited test, and this form isn\'t open yet.' : '',
       purpose2: mocks ? 'Nothing is collected yet. This form doesn\'t send or store anything you type.' : 'We use these details only to run the beta. Ask us any time and we\'ll delete them.',
       v, on: { name: set('name'), email: set('email'), android: set('android'), phone: set('phone'), google: set('google'), privacy: set('privacy'), updates: set('updates') },
