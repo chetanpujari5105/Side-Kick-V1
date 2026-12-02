@@ -10,8 +10,8 @@ after(() => execFileSync(process.execPath, ['scripts/build-site.mjs', '--local']
 const BETA_CHECKS = [/robots noindex, nofollow in the static <head>/, /X-Robots-Tag/, /no other file in dist\/ names it/, /no server page names it/,
   /no \.apk anywhere/, /Download\.dc\.html carries neither/];
 // The manual site shares the file through Drive with its checksum; the automated one does not (launch log Part 11).
-const BETA_MANUAL = [/exactly the Drive and Play test links/, /SHA-256 from releases\.json/];
-const BETA_AUTOMATED = [/exactly the Play test link/, /no SHA-256 and no Drive folder/];
+const BETA_MANUAL = [/exactly the Drive link and the Google Play listing/, /SHA-256 from releases\.json/];
+const BETA_AUTOMATED = [/exactly the Google Play listing/, /no SHA-256 and no Drive folder/];
 
 test('links (automated): every internal link and every email link form resolves on the built site', async () => {
   const { rows, failures, checked, external } = await checkLinks({ mode: 'automated' });

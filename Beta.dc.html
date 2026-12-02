@@ -60,7 +60,6 @@ a:hover{color:#3A22B8;}
   <section aria-labelledby="and-h" style="border-radius:28px;background:#E8E2FF;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:20px;">
     <h2 id="and-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;line-height:1;font-weight:800;letter-spacing:-0.03em;">{{ t.androidTitle }}</h2>
     <p style="margin:0;font-size:16px;line-height:1.55;">{{ t.androidNeed }}</p>
-    <p style="margin:0;font-size:16px;line-height:1.55;"><strong>{{ t.playAccess }}</strong></p>
     <sc-if value="{{ t.playUrl }}"><a href="{{ t.playUrl }}" rel="noopener noreferrer" style="align-self:flex-start;min-height:56px;padding:0 30px;border-radius:999px;background:#C6FF33;border:1.5px solid #17142E;color:#17142E;font-size:17px;font-weight:600;display:flex;align-items:center;text-decoration:none;box-sizing:border-box;">{{ t.playLabel }}</a></sc-if>
     <p style="margin:0;font-size:16px;line-height:1.55;">{{ t.playText }}</p>
     <p style="margin:0;font-size:16px;line-height:1.55;font-weight:600;">{{ t.noApk }}</p>
@@ -100,9 +99,8 @@ a:hover{color:#3A22B8;}
 </ol>
 <h2 style="margin:28px 0 12px;font:800 30px/1.1 'Bricolage Grotesque',sans-serif;">Android</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;">An Android phone on Android 10 or later, on the same Wi-Fi as your Mac.</p>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.6;"><strong>The Google Play test link works only for Google accounts the developer has added to the test.</strong></p>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.6;"><a href="https://play.google.com/apps/internaltest/4700743324703460563" rel="noopener noreferrer" style="font-weight:600;">Open the Google Play test link</a></p>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.6;">Open it on your phone while signed in to that Google account (the one your Play Store uses). Accept the invitation, then follow its link to Google Play and tap Install. While Sidekick is in testing, Play may show it under its package name instead of “Sidekick”. If the page says you can't join, send the person who invited you the Google account you use on the phone.</p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.6;"><a href="https://play.google.com/store/apps/details?id=com.chetan.connectsuite" rel="noopener noreferrer" style="font-weight:600;">Get it on Google Play</a></p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.6;">The Google Play version doesn't include texts or call history.</p>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;font-weight:600;">There is no APK download. Sidekick for Android comes only from Google Play.</p>
 <h2 style="margin:28px 0 12px;font:800 30px/1.1 'Bricolage Grotesque',sans-serif;">Pair them</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;">Open Sidekick on the phone, tap Get started, then Scan the code, and scan the code on your Mac. <a href="Support.dc.html#setup" style="font-weight:600;">Full setup guide</a></p>
@@ -128,9 +126,8 @@ a:hover{color:#3A22B8;}
 </ol>
 <h2 style="margin:28px 0 12px;font:800 30px/1.1 'Bricolage Grotesque',sans-serif;">Android</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;">An Android phone on Android 10 or later, on the same Wi-Fi as your Mac.</p>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.6;"><strong>The Google Play test link works only for Google accounts the developer has added to the test.</strong></p>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.6;"><a href="https://play.google.com/apps/internaltest/4700743324703460563" rel="noopener noreferrer" style="font-weight:600;">Open the Google Play test link</a></p>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.6;">Open it on your phone while signed in to that Google account (the one your Play Store uses). Accept the invitation, then follow its link to Google Play and tap Install. While Sidekick is in testing, Play may show it under its package name instead of “Sidekick”. If the page says you can't join, send the person who invited you the Google account you use on the phone.</p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.6;"><a href="https://play.google.com/store/apps/details?id=com.chetan.connectsuite" rel="noopener noreferrer" style="font-weight:600;">Get it on Google Play</a></p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.6;">The Google Play version doesn't include texts or call history.</p>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;font-weight:600;">There is no APK download. Sidekick for Android comes only from Google Play.</p>
 <h2 style="margin:28px 0 12px;font:800 30px/1.1 'Bricolage Grotesque',sans-serif;">Pair them</h2>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;">Open Sidekick on the phone, tap Get started, then Scan the code, and scan the code on your Mac.</p>
@@ -186,10 +183,9 @@ class Component extends DCLogic {
         ].filter(Boolean),
         androidTitle: 'Android',
         androidNeed: 'An Android phone on ' + (R.android && R.android.minOS || 'Android 10 or later') + ', on the same Wi-Fi as your Mac.',
-        playAccess: 'The Google Play test link works only for Google accounts the developer has added to the test.',
-        playUrl: R.android && R.android.playTestUrl || null,
-        playLabel: 'Open the Google Play test link',
-        playText: R.android && R.android.playTestUrl ? 'Open it on your phone while signed in to that Google account (the one your Play Store uses). Accept the invitation, then follow its link to Google Play and tap Install. While Sidekick is in testing, Play may show it under its package name instead of “Sidekick”. If the page says you can\'t join, send the person who invited you the Google account you use on the phone.' : 'The Google Play test link isn\'t available yet. Ask the person who invited you.',
+        playUrl: R.android && R.android.storeUrl || null,
+        playLabel: 'Get it on Google Play',
+        playText: R.android && R.android.storeUrl ? 'The Google Play version doesn\'t include texts or call history.' : 'The Android app is not available yet.',
         noApk: 'There is no APK download. Sidekick for Android comes only from Google Play.',
         pairTitle: 'Pair them',
         pair: 'Open Sidekick on the phone, tap Get started, then Scan the code, and scan the code on your Mac.',

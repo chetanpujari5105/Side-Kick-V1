@@ -121,7 +121,7 @@ test('no-JS form: errors come back as an accessible HTML page with the Handoff s
   assert.match(page, /role="alert"/);
   assert.match(page, /aria-invalid="true"/);
   assert.match(page, /aria-describedby="e-email"/);
-  assert.match(page, /value="Pixel 8"/, 'answers are kept');
+  assert.match(page, /value="nope"/, 'answers are kept');
   assert.match(page, /action="\/api\/get-sidekick"/);
 });
 
@@ -174,14 +174,13 @@ test('phone model: the page checks the same rule with the same message, and the 
   for (const n of [...PHONE_NUMBERS, ...MODEL_NAMES, '', ' ']) assert.equal(phoneLike(n), looksLikePhoneNumber(n), n);
   assert.ok(page.includes(MSG.phoneNumber.replace(/'/g, "\\'")), 'page uses the server message');
   const HINT = 'The model name, like Pixel 8 or Galaxy S23 — not your phone number. Settings › About phone shows it.';
-  assert.ok(page.includes(HINT), 'page hint');
+  // 2026-12-02: the phone model field left both forms with the Android tester box; the server rule stays.
   const { signupFormHtml } = await import('../server/pages.mjs');
-  assert.ok(signupFormHtml().includes(HINT), 'no-JS hint');
+  assert.ok(!page.includes(HINT) && !signupFormHtml().includes(HINT), 'no phone model field on either form');
   const r = await setup().call('POST', '/api/get-sidekick', { form: { name: 'Alex', email: 'alex@example.com', macChip: 'apple', phoneModel: '07700 900123', googleEmail: 'alex@gmail.com', privacyAccepted: 'on', 'cf-turnstile-response': 'XXXX.DUMMY.TOKEN.XXXX' }, headers: { origin: ORIGIN, accept: 'text/html' } });
   assert.equal(r.status, 400);
   const html = await r.text();
   assert.ok(html.includes(MSG.phoneNumber.replace(/'/g, '&#39;')), 'no-JS error message');
-  assert.match(html, /aria-describedby="e-phoneModel h-phone"/);
 });
 
 // The owner sends the emails from his Mac (the signer), so the site says they can take up to a day (2026-10-16).

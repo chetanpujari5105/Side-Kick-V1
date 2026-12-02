@@ -102,15 +102,14 @@ test('(d) GET and HEAD /download/mac answer 302 to the verified asset (the Verce
   assert.ok(JSON.parse(read('vercel.json')).rewrites.some(r => r.source === '/download/mac' && r.destination === '/api/index?__route=download-mac'));
 });
 
-test('(e) the Android note appears exactly once on the form and once on the result page', async () => {
-  const note = "Tick this only to join the Android test builds; we add your Google account to the test list.";
-  const p = page();
-  const esc = note.replace("'", "\\'"), shown = (s) => s.split(note).length - 1 + (esc === note ? 0 : s.split(esc).length - 1);
-  assert.equal(shown(p), 1, 'the page source holds the form note once');
-  assert.equal(shown(formBlock()), 1, 'on the form, under the Android box');
+test('(e) no Android tester box; the form and the result page pair the Mac button with Google Play', async () => {
+  const p = page(), play = '<a href="https://play.google.com/store/apps/details?id=com.chetan.connectsuite" rel="noopener noreferrer"';
+  assert.ok(!/id="f-android"|id="f-phone"|id="f-google"|Tick this only to join/.test(p), 'the optional Android tester checkbox and its fields are gone');
+  assert.equal(formBlock().split(play).length - 1, 1, 'the form: one Google Play button, beside "Get the Mac app"');
+  assert.equal(resultBlock().split(play).length - 1, 1, 'the result: one Google Play button, beside the Mac download');
+  assert.ok(p.includes("The Google Play version doesn't include texts or call history."));
   const res = resultBlock();
   assert.equal((res.match(/\{\{ resAndroid \}\}/g) || []).length, 2, 'the result: one line (sc-if + its text)');
-  assert.equal(shown(res), 0);
   const html = await noJsResult(withDirect());
   assert.equal(html.split('Android: ').length - 1, 1, 'the no-JS result page: one Android line');
 });

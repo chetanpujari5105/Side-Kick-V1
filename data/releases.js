@@ -23,7 +23,7 @@ window.SK_RELEASES = {
   },
   "android": {
     "minOS": "Android 10 or later",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.chetan.connectsuite&pcampaignid=web_share",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.chetan.connectsuite",
     "playTestUrl": "https://play.google.com/apps/internaltest/4700743324703460563"
   },
   "changelog": [

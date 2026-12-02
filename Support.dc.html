@@ -97,7 +97,7 @@ class Component extends DCLogic {
     const I = (lead, text) => ({ lead: lead ? lead + ' ' : '', text });
     const S = (h, o) => ({ h, paras: o.paras || [], items: o.items || [], rows: o.rows || [], hasItems: !!(o.items && o.items.length), hasRows: !!(o.rows && o.rows.length), link: o.link || null });
     const unset = v => !v || /^\[/.test(v);
-    const androidLine = manual ? 'Android: from Google Play\'s testing programme, through the link we email you; it works only for the Google account you gave us.' : R.android && R.android.storeUrl ? 'Android: from Google Play, with the Get it on Google Play button on the home page or at ' + R.android.storeUrl + '.' : /*AUTOMATED{*/(!invite && 'Android: by invitation through Google Play testing. Tick “I also want the Android app” on the Get Sidekick form; we email you the Google Play link, usually within a day.') || /*}AUTOMATED*/'Android: not available yet.';
+    const androidLine = manual ? 'Android: from Google Play\'s testing programme, through the link we email you; it works only for the Google account you gave us.' : R.android && R.android.storeUrl ? 'Android: from Google Play, with the Get it on Google Play button on the home page or at ' + R.android.storeUrl + '. The Google Play version doesn\'t include texts or call history.' : /*AUTOMATED{*/(!invite && 'Android: by invitation through Google Play testing. Tick “I also want the Android app” on the Get Sidekick form; we email you the Google Play link, usually within a day.') || /*}AUTOMATED*/'Android: not available yet.';
     const email = C.supportEmail, policyDraft = [C.publisher, C.publisherAddress, C.supportEmail, C.policyEffectiveDate].some(unset);
     return {
       setup: { label: 'Setup', pre: 'Set up ', mark: 'Sidekick', post: '.', intro: 'About ten clicks on the Mac and a few taps on the phone. You only pair once.', sections: [
@@ -134,8 +134,8 @@ class Component extends DCLogic {
       permissions: { label: 'Permissions', pre: 'What each ', mark: 'permission', post: ' is for.', intro: 'Each feature needs its own permission. Leave one off and only that feature stops working — the app says which one and why.', sections: [
         S('On the phone', { rows: [
           { a: 'Notification access', mono: 'NotificationListenerService', b: 'Shows phone notifications on the Mac, lets you reply where the app allows, and powers the media remote.' },
-          { a: 'SMS', mono: 'READ_SMS · RECEIVE_SMS · SEND_SMS', b: 'Reads your text conversations, shows new texts as they arrive and sends texts you write on the Mac. All three are needed together.' },
-          { a: 'Phone and call log', mono: 'READ_CALL_LOG · READ_PHONE_STATE · CALL_PHONE · ANSWER_PHONE_CALLS', b: 'Shows calls on the Mac and dials numbers you choose there.' },
+          { a: 'SMS', mono: 'READ_SMS · RECEIVE_SMS · SEND_SMS', b: 'Reads your text conversations, shows new texts as they arrive and sends texts you write on the Mac. All three are needed together. Not in the Google Play version.' },
+          { a: 'Phone and call log', mono: 'READ_CALL_LOG · READ_PHONE_STATE · CALL_PHONE · ANSWER_PHONE_CALLS', b: 'Shows calls on the Mac and dials numbers you choose there. The Google Play version has no call history.' },
           { a: 'Contacts', mono: 'READ_CONTACTS', b: 'Shows names instead of numbers in messages and calls.' },
           { a: 'Photos and videos', b: 'Lets the Mac browse your photo albums.' },
           { a: 'Camera', mono: 'CAMERA', b: 'Reads the pairing code when you scan it. The picture stays on the phone.' },

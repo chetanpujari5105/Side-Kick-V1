@@ -71,6 +71,7 @@ a:hover{color:#3A22B8;}
         <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:36px;line-height:1;font-weight:800;letter-spacing:-0.035em;">You already signed up.</h2>
         <p style="margin:0;font-size:17px;line-height:1.55;color:#55526B;">We emailed you your link. It comes from our own mailbox, so it can take a while: check your spam folder too.</p>
         <a href="/download/mac" target="_blank" rel="noopener" style="min-height:56px;padding:0 30px;border-radius:999px;background:#C6FF33;border:1.5px solid #17142E;color:#17142E;font:600 17px Inter,sans-serif;display:flex;align-items:center;text-decoration:none;box-sizing:border-box;">Download the Mac app</a>
+        <a href="https://play.google.com/store/apps/details?id=com.chetan.connectsuite" rel="noopener noreferrer" style="min-height:56px;padding:0 30px;border-radius:999px;background:#FFFFFF;border:1.5px solid #17142E;color:#17142E;font-size:17px;font-weight:600;display:flex;align-items:center;text-decoration:none;box-sizing:border-box;">Get it on Google Play</a>
       </div>
     </sc-if>
     <sc-if value="{{ isIn }}">
@@ -81,6 +82,8 @@ a:hover{color:#3A22B8;}
         </div>
         <sc-if value="{{ resAuto }}"><a id="dl-again" href="/download/mac" target="_blank" rel="noopener" style="align-self:flex-start;min-height:56px;padding:0 30px;border-radius:999px;background:#C6FF33;border:1.5px solid #17142E;color:#17142E;font:600 17px Inter,sans-serif;display:flex;align-items:center;text-decoration:none;box-sizing:border-box;">Download again</a></sc-if>
         <sc-if value="{{ resManual }}"><a id="dl-again" href="/download/mac" target="_blank" rel="noopener" style="align-self:flex-start;min-height:56px;padding:0 30px;border-radius:999px;background:#C6FF33;border:1.5px solid #17142E;color:#17142E;font:600 17px Inter,sans-serif;display:flex;align-items:center;text-decoration:none;box-sizing:border-box;">Download the Mac app</a></sc-if>
+        <a href="https://play.google.com/store/apps/details?id=com.chetan.connectsuite" rel="noopener noreferrer" style="align-self:flex-start;min-height:56px;padding:0 30px;border-radius:999px;background:#FFFFFF;border:1.5px solid #17142E;color:#17142E;font-size:17px;font-weight:600;display:flex;align-items:center;text-decoration:none;box-sizing:border-box;">Get it on Google Play</a>
+        <p style="margin:0;font-size:15.5px;line-height:1.5;color:#55526B;">The Google Play version doesn't include texts or call history.</p>
         <section aria-labelledby="inst-h" style="display:flex;flex-direction:column;gap:10px;">
           <h3 id="inst-h" style="margin:0;font-size:19px;">Install</h3>
           <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.5;">
@@ -157,27 +160,6 @@ a:hover{color:#3A22B8;}
 
       <div style="display:flex;flex-direction:column;gap:12px;">
         <label style="display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;cursor:pointer;min-height:44px;">
-          <input id="f-android" type="checkbox" ref="{{ andRef }}" checked="{{ v.android }}" onChange="{{ on.android }}" disabled="{{ busyBool }}" style="width:22px;height:22px;margin:1px 0 0;accent-color:#5B3DF5;flex:none;">
-          <span>I also want the Android app. <span style="color:#55526B;">(optional)</span> <span id="h-android" style="display:block;font-size:14.5px;color:#55526B;">Tick this only to join the Android test builds; we add your Google account to the test list.</span></span>
-        </label>
-        <p style="margin:0;font-size:16px;line-height:1.5;">Android app: <a href="https://play.google.com/store/apps/details?id=com.chetan.connectsuite&amp;pcampaignid=web_share" rel="noopener noreferrer" style="font-weight:600;color:#5B3DF5;">Get it on Google Play</a></p>
-        <sc-if value="{{ v.android }}">
-          <div style="display:grid;grid-template-columns:{{ pairCols }};gap:20px;padding-left:34px;">
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <label for="f-phone" style="font-size:15px;font-weight:600;">Android phone model</label>
-              <input id="f-phone" name="phoneModel" type="text" autoComplete="off" value="{{ v.phone }}" onChange="{{ on.phone }}" onBlur="{{ blur.phone }}" disabled="{{ busyBool }}" aria-invalid="{{ inv.phone }}" aria-describedby="{{ desc.phone }}" style="height:54px;padding:0 16px;border-radius:14px;border:1.5px solid {{ bd.phone }};background:{{ bg.phone }};font:400 17px Inter,sans-serif;color:#17142E;box-sizing:border-box;width:100%;" style-focus="outline:none;border-color:#5B3DF5;box-shadow:0 0 0 4px #E8E2FF;">
-              <span id="h-phone" style="font-size:14.5px;color:#55526B;">The model name, like Pixel 8 or Galaxy S23 — not your phone number. Settings › About phone shows it.</span>
-              <sc-if value="{{ e.phone }}"><span id="e-phone" style="font-size:14.5px;color:#B3341F;display:flex;gap:6px;align-items:center;"><span style="font-family:'Material Symbols Rounded';font-size:17px;">error</span>{{ e.phone }}</span></sc-if>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <label for="f-google" style="font-size:15px;font-weight:600;">Google account for Google Play</label>
-              <input id="f-google" name="googleEmail" type="email" autoComplete="off" inputMode="email" value="{{ v.google }}" onChange="{{ on.google }}" onBlur="{{ blur.google }}" disabled="{{ busyBool }}" aria-invalid="{{ inv.google }}" aria-describedby="{{ desc.google }}" style="height:54px;padding:0 16px;border-radius:14px;border:1.5px solid {{ bd.google }};background:{{ bg.google }};font:400 17px Inter,sans-serif;color:#17142E;box-sizing:border-box;width:100%;" style-focus="outline:none;border-color:#5B3DF5;box-shadow:0 0 0 4px #E8E2FF;">
-              <span id="h-google" style="font-size:14.5px;color:#55526B;">The account your phone's Play Store uses.</span>
-              <sc-if value="{{ e.google }}"><span id="e-google" style="font-size:14.5px;color:#B3341F;display:flex;gap:6px;align-items:center;"><span style="font-family:'Material Symbols Rounded';font-size:17px;">error</span>{{ e.google }}</span></sc-if>
-            </div>
-          </div>
-        </sc-if>
-        <label style="display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;cursor:pointer;min-height:44px;">
           <input id="f-privacy" type="checkbox" checked="{{ v.privacy }}" onChange="{{ on.privacy }}" disabled="{{ busyBool }}" aria-invalid="{{ inv.privacy }}" aria-describedby="{{ desc.privacy }}" style="width:22px;height:22px;margin:1px 0 0;accent-color:#5B3DF5;flex:none;">
           <span>I've read the <a href="Support.dc.html#privacy" target="_blank" rel="noopener" style="color:#5B3DF5;font-weight:600;text-underline-offset:3px;">Privacy Policy</a>. <span style="color:#55526B;">(required)</span></span>
         </label>
@@ -190,10 +172,14 @@ a:hover{color:#3A22B8;}
 
       <sc-if value="{{ showCaptcha }}"><div role="group" aria-label="Human check" ref="{{ botRef }}" style="font-size:14.5px;color:#55526B;"></div></sc-if>
 
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;">
       <button id="f-send" type="submit" ref="{{ sendRef }}" disabled="{{ btnDisabled }}" style="min-height:56px;padding:0 30px;border-radius:999px;background:#C6FF33;border:1.5px solid #17142E;color:#17142E;font:600 17px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;cursor:{{ cursor }};opacity:{{ btnOpacity }};transition:transform .15s, box-shadow .15s;" style-hover="transform:translateY(-2px);box-shadow:0 3px 0 #17142E;">
         <sc-if value="{{ busyBool }}"><span aria-hidden="true" ref="{{ spinRef }}" style="width:18px;height:18px;border-radius:50%;border:2.5px solid #17142E;border-right-color:transparent;box-sizing:border-box;"></span></sc-if>
         {{ btnLabel }}
       </button>
+      <a href="https://play.google.com/store/apps/details?id=com.chetan.connectsuite" rel="noopener noreferrer" style="min-height:56px;padding:0 30px;border-radius:999px;background:#FFFFFF;border:1.5px solid #17142E;color:#17142E;font-size:17px;font-weight:600;display:flex;align-items:center;text-decoration:none;box-sizing:border-box;">Get it on Google Play</a>
+      </div>
+      <p style="margin:0;font-size:14.5px;line-height:1.5;color:#55526B;">The Google Play version doesn't include texts or call history.</p>
       <p style="margin:0;font-size:14.5px;line-height:1.5;color:#55526B;">{{ purpose2 }}</p>
     </form>
     </sc-if>

@@ -86,7 +86,7 @@ test('health and releases: no data; nulls stay null; Apple silicon only', async 
   assert.deepEqual(Object.keys(r.mac.builds), ['arm64']);
   assert.ok(!JSON.stringify(r).includes('x64'));
   assert.equal(r._comment, undefined);
-  assert.equal(r.android.storeUrl, 'https://play.google.com/store/apps/details?id=com.chetan.connectsuite&pcampaignid=web_share');
+  assert.equal(r.android.storeUrl, 'https://play.google.com/store/apps/details?id=com.chetan.connectsuite');
   assert.ok(!/\.apk/i.test(JSON.stringify(r)), 'no APK anywhere in the release facts');
 });
 
@@ -104,7 +104,7 @@ test('release facts: the beta Drive and Play test links are https on exactly the
   const base = JSON.parse(JSON.stringify((await import('../data/releases.json', { with: { type: 'json' } })).default));
   assert.equal(base.mac.betaDriveUrl, 'https://drive.google.com/drive/folders/1dKfJlOaXiSCCwgYlXflQ8HTDWv8lIbhL');
   assert.equal(base.android.playTestUrl, 'https://play.google.com/apps/internaltest/4700743324703460563');
-  assert.equal(base.android.storeUrl, 'https://play.google.com/store/apps/details?id=com.chetan.connectsuite&pcampaignid=web_share', 'the public Google Play listing');
+  assert.equal(base.android.storeUrl, 'https://play.google.com/store/apps/details?id=com.chetan.connectsuite', 'the public Google Play listing');
   assert.notEqual(base.android.storeUrl, base.android.playTestUrl, 'the Play test link is not the public store link');
   const drive = (v) => releaseProblems({ ...base, mac: { ...base.mac, betaDriveUrl: v } });
   const play = (v) => releaseProblems({ ...base, android: { ...base.android, playTestUrl: v } });

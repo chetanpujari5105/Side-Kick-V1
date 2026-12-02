@@ -72,14 +72,11 @@ test('signup requires the Google account email for Google Play, in the existing 
   assert.ok(s.privacyAcceptedAt instanceof Date, 'consent has a timestamp');
 });
 
-test('no-JavaScript form: the Google account field is there, and its error comes back in the page', async () => {
-  const h = setup(GATED);
-  const r = await h.call('POST', '/api/get-sidekick', { form: { name: 'Alex', email: 'alex@example.com', macChip: 'apple', phoneModel: 'Pixel 8', privacyAccepted: 'on' }, headers: { origin: ORIGIN, accept: 'text/html' } });
-  assert.equal(r.status, 400);
-  const page = await r.text();
-  assert.ok(page.includes('name="googleEmail"'), 'the field is in the no-JS form');
-  assert.ok(page.includes('id="f-google"'));
-  assert.ok(page.includes(MSG.googleEmpty), 'its error is shown');
+test('no-JavaScript form: no Android tester box, phone model or Google account field (the app is public on Google Play)', async () => {
+  const { signupFormHtml } = await import('../server/pages.mjs');
+  const page = signupFormHtml();
+  for (const f of ['id="f-android"', 'name="phoneModel"', 'name="googleEmail"']) assert.ok(!page.includes(f), f);
+  assert.ok(page.includes('name="email"') && page.includes('name="privacyAccepted"'), 'control: the form itself is there');
 });
 
 // ── (3) the Play gate state machine ───────────────────────────────────────────

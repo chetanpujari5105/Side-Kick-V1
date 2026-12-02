@@ -303,15 +303,16 @@ export async function checkLinks({ build = true, mode = 'automated' } = {}) {
   }
   // The manual site shares the file through the Drive folder; the automated one downloads through /download/mac and
   // names no Drive folder and no checksum on this page (launch log Part 11).
-  const want = (manual ? [releases.mac.betaDriveUrl, releases.android.playTestUrl] : [releases.android.playTestUrl]).filter(Boolean).sort();
+  // 2026-12-02: the Android link is the public Google Play listing (storeUrl), not the test opt-in.
+  const want = (manual ? [releases.mac.betaDriveUrl, releases.android.storeUrl] : [releases.android.storeUrl]).filter(Boolean).sort();
   const outside = [...new Set([...beta.matchAll(/\shref="(https?:[^"]*)"/g)].map(m => m[1].replace(/&amp;/g, '&')))].sort();
-  ok('beta', `${BETA}: its outside links are exactly ${manual ? 'the Drive and Play test links' : 'the Play test link'}`, want.length === (manual ? 2 : 1) && JSON.stringify(outside) === JSON.stringify(want), outside.join(' '));
-  ok('beta', `${BETA}: the page script reads both links from release facts`, /R\.mac\.betaDriveUrl/.test(beta) && /R\.android\.playTestUrl/.test(beta));
+  ok('beta', `${BETA}: its outside links are exactly ${manual ? 'the Drive link and the Google Play listing' : 'the Google Play listing'}`, want.length === (manual ? 2 : 1) && JSON.stringify(outside) === JSON.stringify(want), outside.join(' '));
+  ok('beta', `${BETA}: the page script reads both links from release facts`, /R\.mac\.betaDriveUrl/.test(beta) && /R\.android\.storeUrl/.test(beta));
   ok('beta', `${BETA}: no .apk anywhere`, !/\.apk\b/i.test(beta));
   if (manual) ok('beta', `${BETA}: shows the SHA-256 from releases.json`, !!releases.mac.builds.arm64.sha256 && beta.includes(releases.mac.builds.arm64.sha256));
   else ok('beta', `${BETA}: no SHA-256 and no Drive folder in the automated page`, !beta.includes(releases.mac.builds.arm64.sha256) && !beta.includes(releases.mac.betaDriveUrl + '"'));
   const dl = src['Download.dc.html'] || '';
-  ok('beta', 'Download.dc.html carries neither beta link', !want.some(u => dl.includes(u)) && !/betaDriveUrl|playTestUrl/.test(dl));
+  ok('beta', 'Download.dc.html carries neither beta link', ![releases.mac.betaDriveUrl, releases.android.playTestUrl].some(u => u && dl.includes(u)) && !/betaDriveUrl|playTestUrl/.test(dl));
 
   // ── 5. manual mode: the emails ────────────────────────────────────────────
   if (manual) {
