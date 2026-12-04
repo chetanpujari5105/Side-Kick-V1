@@ -142,6 +142,6 @@ test('(d) the release tag is v<version> or sidekick-mac-<version> of this versio
 
 test('(d) releases.json: mac.directUrl is the verified v2.1.2 asset (2026-12-04, checked by data-sync --verify-direct-url)', () => {
   assert.equal(releasesJson.mac.directUrl, 'https://github.com/chetanpujari5105/SIDEkick-website/releases/download/v2.1.2/Sidekick-2.1.2-arm64.dmg');
-  assert.equal(releasesJson.mac.builds.arm64.bytes, 121795093);
-  assert.equal(releasesJson.mac.builds.arm64.sha256, 'fd9d377c4eb3fd5a56c4f61c77d4aeac3800888fd6d8b25d4f3be503a1efcf35');
+  assert.equal(releasesJson.mac.builds.arm64.bytes, 121772604);
+  assert.equal(releasesJson.mac.builds.arm64.sha256, 'f415a59e3eef9f663255d0dd4cc2870c5631ba8173bf9b3f75b59ef96a992477');
 });

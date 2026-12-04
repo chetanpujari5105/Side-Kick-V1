@@ -78,7 +78,7 @@ test('signup with a ready token: "You\'re in" at once, the token shown once, no 
   assert.equal(b.stage, 'in');
   assert.equal(b.firstName, 'Asha');
   assert.equal(b.token, oldest, 'the oldest ready token is handed out first');
-  assert.deepEqual(b.download, { url: '/download/mac', auto: false, file: 'Sidekick-2.1.2-arm64.dmg', bytes: 121795093, sha256: releasesJson.mac.builds.arm64.sha256 });
+  assert.deepEqual(b.download, { url: '/download/mac', auto: false, file: 'Sidekick-2.1.2-arm64.dmg', bytes: 121772604, sha256: releasesJson.mac.builds.arm64.sha256 });
   assert.equal(b.android, null);
   assert.ok(cookieOf(res), 'a session for "Email me a copy"');
   assert.equal((await status(h)).ready, 4);
