@@ -12,7 +12,7 @@ import releasesJson from '../data/releases.json' with { type: 'json' };
 
 const read = (f) => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const CAP = 'XXXX.DUMMY.TOKEN.XXXX';
-const DIRECT = 'https://github.com/chetanpujari5105/Side-Kick-V1/releases/download/v2.1.1/Sidekick-2.1.1-arm64.dmg';
+const DIRECT = 'https://github.com/chetanpujari5105/Side-Kick-V1/releases/download/v2.1.2/Sidekick-2.1.2-arm64.dmg';
 const DRIVE = releasesJson.mac.betaDriveUrl;
 const withDirect = () => { const r = JSON.parse(JSON.stringify(releasesJson)); r.mac.directUrl = DIRECT; return r; };
 const noDirect = () => { const r = JSON.parse(JSON.stringify(releasesJson)); r.mac.directUrl = null; return r; };
@@ -133,15 +133,15 @@ test('(f) every email that offers the Mac app links /download/mac; none names th
 test('(d) the release tag is v<version> or sidekick-mac-<version> of this version; nothing else', async () => {
   const { releaseProblems } = await import('../server/releases.mjs');
   const base = 'https://github.com/chetanpujari5105/Side-Kick-V1/releases/download/';
-  const at = (tag, file = 'Sidekick-2.1.1-arm64.dmg') => { const r = withDirect(); r.mac.directUrl = base + tag + '/' + file; return releaseProblems(r).filter(p => p.startsWith('mac.directUrl')); };
-  assert.deepEqual(at('v2.1.1'), []);
-  assert.deepEqual(at('sidekick-mac-2.1.1'), []);
-  for (const tag of ['v2.0.2', 'sidekick-mac-2.0.2', 'v2.1.2', 'sidekick-mac-v2.1.1', 'latest', 'sidekick-2.1.1', 'untagged-1f371627e9ee170df609']) assert.equal(at(tag).length, 1, tag);
-  assert.equal(at('sidekick-mac-2.1.1', 'Sidekick-2.1.1.dmg').length, 1, 'the arm64 file only');
+  const at = (tag, file = 'Sidekick-2.1.2-arm64.dmg') => { const r = withDirect(); r.mac.directUrl = base + tag + '/' + file; return releaseProblems(r).filter(p => p.startsWith('mac.directUrl')); };
+  assert.deepEqual(at('v2.1.2'), []);
+  assert.deepEqual(at('sidekick-mac-2.1.2'), []);
+  for (const tag of ['v2.1.1', 'sidekick-mac-2.1.1', 'v2.1.3', 'sidekick-mac-v2.1.2', 'latest', 'sidekick-2.1.2', 'untagged-1f371627e9ee170df609']) assert.equal(at(tag).length, 1, tag);
+  assert.equal(at('sidekick-mac-2.1.2', 'Sidekick-2.1.2.dmg').length, 1, 'the arm64 file only');
 });
 
-test('(d) releases.json: mac.directUrl is the verified v2.1.1 asset (2026-12-01, checked by data-sync --verify-direct-url)', () => {
-  assert.equal(releasesJson.mac.directUrl, 'https://github.com/chetanpujari5105/SIDEkick-website/releases/download/v2.1.1/Sidekick-2.1.1-arm64.dmg');
-  assert.equal(releasesJson.mac.builds.arm64.bytes, 121776792);
-  assert.equal(releasesJson.mac.builds.arm64.sha256, '607bbc97d707fc23bad06396bfa6e0606bc668bef567e6ba6471af65794bc255');
+test('(d) releases.json: mac.directUrl is the verified v2.1.2 asset (2026-12-04, checked by data-sync --verify-direct-url)', () => {
+  assert.equal(releasesJson.mac.directUrl, 'https://github.com/chetanpujari5105/SIDEkick-website/releases/download/v2.1.2/Sidekick-2.1.2-arm64.dmg');
+  assert.equal(releasesJson.mac.builds.arm64.bytes, 121795093);
+  assert.equal(releasesJson.mac.builds.arm64.sha256, 'fd9d377c4eb3fd5a56c4f61c77d4aeac3800888fd6d8b25d4f3be503a1efcf35');
 });

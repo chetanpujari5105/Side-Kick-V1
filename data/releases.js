@@ -1,20 +1,20 @@
 // GENERATED from data/releases.json by scripts/data-sync.mjs; do not edit by hand.
-// Release facts: 2.1.1, Apple silicon (arm64) only. Size and SHA-256 stay null until the staged DMG exists.
+// Release facts: 2.1.2, Apple silicon (arm64) only. Size and SHA-256 stay null until the staged DMG exists.
 window.SK_RELEASES = {
-  "version": "2.1.1",
+  "version": "2.1.2",
   "mac": {
     "minOS": "macOS 11.0 (Big Sur) or later",
     "betaDriveUrl": "https://drive.google.com/drive/folders/1dKfJlOaXiSCCwgYlXflQ8HTDWv8lIbhL",
     "builds": {
       "arm64": {
         "label": "Apple silicon",
-        "file": "Sidekick-2.1.1-arm64.dmg",
-        "bytes": 121776792,
-        "sha256": "607bbc97d707fc23bad06396bfa6e0606bc668bef567e6ba6471af65794bc255"
+        "file": "Sidekick-2.1.2-arm64.dmg",
+        "bytes": 121795093,
+        "sha256": "fd9d377c4eb3fd5a56c4f61c77d4aeac3800888fd6d8b25d4f3be503a1efcf35"
       }
     },
     "installSteps": [
-      "Open Sidekick-2.1.1-arm64.dmg and drag Sidekick into Applications.",
+      "Open Sidekick-2.1.2-arm64.dmg and drag Sidekick into Applications.",
       "Open Sidekick from Applications. macOS says it could not verify the app, because this beta isn't notarized by Apple yet. Choose Done.",
       "Open System Settings › Privacy & Security, scroll to the message about Sidekick, click Open Anyway and enter your Mac password, then click Open Anyway again in the dialog that follows. You only do this once. Never turn off Gatekeeper: nothing here needs it.",
       "Sidekick shows a short note that macOS may ask for your Mac password. Click Continue. If macOS then asks to use “Sidekick Safe Storage” in your keychain, enter your password and click Always Allow. That is where Sidekick keeps the key your phone knows this Mac by.",
@@ -27,6 +27,15 @@ window.SK_RELEASES = {
     "playTestUrl": "https://play.google.com/apps/internaltest/4700743324703460563"
   },
   "changelog": [
+    {
+      "version": "2.1.2",
+      "date": "4 December 2026",
+      "items": [
+        "macOS now asks for local network access as soon as the pairing code is on screen.",
+        "If the Mac can't reach the phone, the pairing screen says so, shows where to turn on Local Network access, and lists the other usual causes: same Wi-Fi, VPN off, firewall.",
+        "A Copy diagnostics button saves a short report to send with a problem."
+      ]
+    },
     {
       "version": "2.1.1",
       "date": "1 December 2026",
