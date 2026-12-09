@@ -88,13 +88,29 @@ const MUTANTS = [
   ['short link (API): /get open with the kill switch on', 'server/app.mjs', "if (config.signupClosed) return json(404, { ok: false, error: 'NOT_FOUND' });", ''],
   ['short link (vercel.json): a static rewrite serves the form in both modes', 'vercel.json', '{ "source": "/get", "destination": "/api/index?__route=get" }', '{ "source": "/get", "destination": "/Get Sidekick.dc.html" }'],
   ['Play link (Part 21): any app\'s closed-test page passes', 'server/releases.mjs', 'testing\\/com\\.chetan\\.connectsuite)$/', 'testing\\/[A-Za-z0-9._]+)$/', ['test/security.test.mjs']],
-  ['Play link (Part 21): the closed-test page is refused', 'server/releases.mjs', '|testing\\/com\\.chetan\\.connectsuite)$/', ')$/', ['test/security.test.mjs']]
+  ['Play link (Part 21): the closed-test page is refused', 'server/releases.mjs', '|testing\\/com\\.chetan\\.connectsuite)$/', ')$/', ['test/security.test.mjs']],
+  ["mobile: no viewport-fit=cover on Home","Home.dc.html","viewport-fit=cover, interactive-widget","interactive-widget", ['test/mobile-native.test.mjs']],
+  ["mobile: a page locks zoom","Roadmap.dc.html","initial-scale=1, viewport-fit=cover","initial-scale=1, maximum-scale=1, viewport-fit=cover", ['test/mobile-native.test.mjs']],
+  ["mobile: server pages keep the old viewport","server/pages.mjs","viewport-fit=cover, interactive-widget","interactive-widget", ['test/mobile-native.test.mjs']],
+  ["mobile: theme-color is not the page top","Support.dc.html","<meta name=\"theme-color\" content=\"#F6F3EC\">","<meta name=\"theme-color\" content=\"#5B3DF5\">", ['test/mobile-native.test.mjs']],
+  ["mobile: server pages without theme-color","server/pages.mjs","<meta name=\"theme-color\" content=\"#F6F3EC\">","", ['test/mobile-native.test.mjs']],
+  ["mobile: mobile.css not deployed","scripts/build-site.mjs","'support.js', 'mobile.css', ","'support.js', ", ['test/mobile-native.test.mjs']],
+  ["mobile: a:hover ungated in mobile.css","mobile.css","@media (hover:hover) and (pointer:fine){\n  a:hover{color:#3A22B8}\n}","a:hover{color:#3A22B8}", ['test/mobile-native.test.mjs']],
+  ["mobile: a page style gets an ungated a:hover back","Home.dc.html","a{color:#5B3DF5;}\n","a{color:#5B3DF5;}\na:hover{color:#3A22B8;}\n", ['test/mobile-native.test.mjs']],
+  ["mobile: style-hover rules ungated (support.js)","support.js","pseudo === \"hover\" ? \"@media (hover: hover) and (pointer: fine){\" + rule + \"}\" : rule","rule", ['test/mobile-native.test.mjs']],
+  ["mobile: a 100vh height","404.dc.html","min-height:60vh","min-height:100vh", ['test/mobile-native.test.mjs']],
+  ["mobile: a 15px text field (iOS zoom)","Roadmap.dc.html","font:400 17px/1.5 Inter","font:400 15px/1.5 Inter", ['test/mobile-native.test.mjs']],
+  ["mobile: server text fields at 14px","server/pages.mjs","font:17px Inter,sans-serif}","font:14px Inter,sans-serif}", ['test/mobile-native.test.mjs']],
+  ["mobile: no touch-action on controls","mobile.css","a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}","", ['test/mobile-native.test.mjs']],
+  ["mobile: body text unselectable","mobile.css","button,summary,[role=button],[role=tab]{-webkit-user-select:none","body,button,summary,[role=button],[role=tab]{-webkit-user-select:none", ['test/mobile-native.test.mjs']],
+  ["mobile: tap flash back","mobile.css","-webkit-tap-highlight-color:transparent;","", ['test/mobile-native.test.mjs']]
 ];
 
 const skip = new Set(['.git', 'node_modules', 'dist']);
 let killed = 0;
 // A mutant may name its own tests (the slow build tests run only for the build mutant).
-for (const [name, file, from, to, tests = TESTS] of MUTANTS) {
+const RUN = MUTANTS.filter(m => !process.argv[2] || m[0].includes(process.argv[2])); // optional filter: node tools/mutation-check.mjs mobile
+for (const [name, file, from, to, tests = TESTS] of RUN) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sk-mutant-'));
   try {
     for (const e of fs.readdirSync(ROOT)) if (!skip.has(e)) fs.cpSync(path.join(ROOT, e), path.join(dir, e), { recursive: true });
@@ -108,4 +124,4 @@ for (const [name, file, from, to, tests = TESTS] of MUTANTS) {
     else { console.log(`SURVIVED ${name}: the tests did not notice`); process.exitCode = 1; }
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
-console.log(`\n${killed}/${MUTANTS.length} mutants killed`);
+console.log(`\n${killed}/${RUN.length} mutants killed`);
