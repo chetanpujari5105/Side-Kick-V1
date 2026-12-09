@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { stripRegions } from '../scripts/site-modes.mjs';
+import { homeFaq } from '../scripts/content-pages.mjs'; // the same FAQ the /faq page renders
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -21,11 +22,8 @@ vm.runInContext(read('data/roadmap-data.js'), sandbox);
 vm.runInContext(read('data/mailto.js'), sandbox);
 const C = sandbox.window.SK_CONFIG, RM = sandbox.window.SK_ROADMAP, M = sandbox.window.SK_MAILTO;
 
-// FAQ: evaluate Home's own `const FAQ = [...]` with the same inputs it reads at runtime, once per site mode.
-const home = read('Home.dc.html');
-const m = home.match(/const FAQ = (\[[\s\S]*?\n {4}\]);/);
-if (!m) throw new Error('FAQ array not found in Home.dc.html');
-const faqFor = (manual) => vm.runInNewContext(`(${m[1]})`, { tokenReq: C.tokenRequired !== false, notarized: !!C.notarized, manual }).map(([q, a]) =>
+// FAQ: Home's own `const FAQ = [...]`, evaluated with the inputs it reads at runtime, once per site mode.
+const faqFor = (manual) => homeFaq({ manual }).map(([q, a]) =>
   `<details style="border-top:1px solid rgba(23,20,46,0.14);padding:18px 0;"><summary style="cursor:pointer;font:600 19px/1.35 Inter,sans-serif;">${esc(q)}</summary><p style="margin:12px 0 6px;font-size:17px;line-height:1.6;color:#55526B;">${esc(a)}</p></details>`).join('\n');
 const faqHtml = faqFor(false), faqManualHtml = faqFor(true);
 

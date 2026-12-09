@@ -21,6 +21,7 @@ import { execFileSync } from 'node:child_process';
 import { signupFormHtml, FORM_STYLE } from '../server/pages.mjs';
 import { resolveMode, stripRegions, manualLeaks } from './site-modes.mjs';
 import { PUBLIC_PAGES, DEFAULT_ORIGIN, siteOrigin, robotsTxt, sitemapXml, seoHead } from './seo.mjs';
+import { contentPages, renderContentPage } from './content-pages.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'dist');
@@ -105,6 +106,14 @@ for (const f of pages) {
 if (!manual) {
   fs.writeFileSync(path.join(OUT, 'robots.txt'), robotsTxt(origin));
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemapXml(origin));
+  // Server-rendered guides, comparisons, FAQ, install, changelog, press and about (scripts/content-pages.mjs). Each is
+  // served at its clean address by a vercel.json rewrite; test/content-pages.test.mjs keeps the two lists equal.
+  const content = contentPages();
+  for (const page of content) {
+    let html = renderContentPage(page, content, origin);
+    if (!local) html = html.replace('</head>', ANALYTICS_TAG + '\n</head>');
+    fs.writeFileSync(path.join(OUT, page.file), html);
+  }
 }
 
 // Proof that nothing from design review — or, in manual mode, nothing that needs a backend — reaches the deployment.

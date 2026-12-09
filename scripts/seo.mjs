@@ -3,9 +3,11 @@
 //   - the site's address: APP_ORIGIN (a bare https origin), the same variable the API uses for its links and checks;
 //   - the public pages (PUBLIC_PAGES) get a canonical link and an absolute share image (og:image, twitter:image);
 //   - robots.txt lets every crawler in, except the download route (each GET counts a download), and names the sitemap;
-//   - sitemap.xml lists the public pages only. Download, Beta, check-email, 404 and the server pages (confirm, updates,
+//   - sitemap.xml lists the public pages and the content pages (scripts/content-pages.mjs). Download, Beta, check-email, 404 and the server pages (confirm, updates,
 //     access, unsubscribe) stay noindex and out of it. Support's sub-pages (#setup, #help, #permissions, #privacy,
 //     #changelog) are one URL: a crawler ignores the part after #.
+import { contentPages, softwareJsonLd } from './content-pages.mjs';
+
 export const DEFAULT_ORIGIN = 'https://sidekickapp.in';
 
 // [path in the URL, file in dist/]
@@ -15,6 +17,8 @@ export const PUBLIC_PAGES = [
   ['/Roadmap.dc.html', 'Roadmap.dc.html'],
   ['/Support.dc.html', 'Support.dc.html']
 ];
+// Everything in sitemap.xml: the public pages, then the server-rendered content pages (scripts/content-pages.mjs).
+export const SITEMAP_PAGES = () => [...PUBLIC_PAGES, ...contentPages().map(p => [p.path, p.file])];
 
 // The site's address for the automated build. Production must name it; elsewhere (local, tests, a Preview without it)
 // it defaults to the real domain, so a canonical never points at a throwaway host by accident.
@@ -38,7 +42,7 @@ Sitemap: ${origin}/sitemap.xml
 
 export const sitemapXml = (origin) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PUBLIC_PAGES.map(([p]) => `  <url><loc>${origin}${p}</loc></url>`).join('\n')}
+${SITEMAP_PAGES().map(([p]) => `  <url><loc>${origin}${p}</loc></url>`).join('\n')}
 </urlset>
 `;
 
@@ -56,6 +60,6 @@ export function seoHead(html, origin, urlPath) {
   const image = `${origin}/icons/og-image.png`;
   const out = head.replace(NOTE, `<link rel="canonical" href="${origin}${urlPath}">`)
     .replace(OG, `<meta property="og:image" content="${image}">`)
-    .replace(CARD, `${CARD}\n<meta name="twitter:image" content="${image}">`);
+    .replace(CARD, `${CARD}\n<meta name="twitter:image" content="${image}">${urlPath === '/' ? '\n' + softwareJsonLd(origin) : ''}`);
   return out + html.slice(head.length);
 }

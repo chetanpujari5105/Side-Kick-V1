@@ -11,6 +11,7 @@ import { emails } from '../server/emails.mjs';
 import { renderEmail, SITE, LOGO_URL } from '../server/email-html.mjs';
 import { makeMailer, loadSignerConfig } from '../tools/signer/signer.mjs';
 import { PUBLIC_PAGES } from '../scripts/seo.mjs';
+import { contentPages } from '../scripts/content-pages.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -81,7 +82,8 @@ test('automated build: robots.txt and sitemap.xml on APP_ORIGIN, public pages on
   const sm = read('sitemap.xml');
   assert.match(sm, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.deepEqual(locs, ['https://example.test/', 'https://example.test/Get%20Sidekick.dc.html', 'https://example.test/Roadmap.dc.html', 'https://example.test/Support.dc.html']);
+  assert.deepEqual(locs.slice(0, 4), ['https://example.test/', 'https://example.test/Get%20Sidekick.dc.html', 'https://example.test/Roadmap.dc.html', 'https://example.test/Support.dc.html']);
+  assert.deepEqual(locs.slice(4), contentPages().map(p => 'https://example.test' + p.path), 'then the content pages (scripts/content-pages.mjs)');
   assert.deepEqual(PUBLIC_PAGES.map(([, f]) => f), ['Home.dc.html', 'Get Sidekick.dc.html', 'Roadmap.dc.html', 'Support.dc.html']);
   for (const t of [robots, sm]) assert.ok(!/Beta|Download\.dc|check-email|confirm|unsubscribe|access|api\//i.test(t), 'no unlisted or noindex page named');
 });

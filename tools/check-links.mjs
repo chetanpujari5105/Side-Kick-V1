@@ -33,7 +33,7 @@ import { emails } from '../server/emails.mjs';
 import { createLogger } from '../server/log.mjs';
 import { linkPage, messagePage, signupFormPage } from '../server/pages.mjs';
 import { signRequest } from '../server/crypto.mjs';
-import { PUBLIC_PAGES, DEFAULT_ORIGIN } from '../scripts/seo.mjs';
+import { PUBLIC_PAGES, SITEMAP_PAGES, DEFAULT_ORIGIN } from '../scripts/seo.mjs';
 import releases from '../data/releases.json' with { type: 'json' };
 import roadmap from '../server/roadmap-ids.json' with { type: 'json' };
 
@@ -81,6 +81,8 @@ export async function checkLinks({ build = true, mode = 'automated' } = {}) {
   const app = createApp({ config: loadConfig(env), repo, botCheck: new FakeBotCheck(), storage: new FakeStorage(clock, 600), mailer: null, clock, log: createLogger(() => {}), releases, roadmapIds: roadmap.ids });
   const call = (method, p, { headers = {}, body } = {}) => app.fetch(new Request(O + p, { method, redirect: 'manual', headers: { origin: O, 'x-real-ip': '198.51.100.9', ...headers }, body }));
   const rewrites = (JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).rewrites || []).filter(r => /^\/api\/index\?__route=/.test(r.destination)).map(r => r.source);
+  // vercel.json rewrites that land on a page file (the content pages, scripts/content-pages.mjs).
+  const pageRewrites = Object.fromEntries((JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).rewrites || []).filter(r => /\.html$/.test(r.destination)).map(r => [r.source, r.destination.slice(1)]));
   const routeExists = async (p, method = 'GET') => (await call(method, p, method === 'POST' ? { headers: { 'content-type': 'application/json' }, body: '{}' } : {})).status !== 404;
 
   // ── 1. dist/ pages ────────────────────────────────────────────────────────
@@ -117,6 +119,7 @@ export async function checkLinks({ build = true, mode = 'automated' } = {}) {
     const u = new URL(link, O + '/' + encodeURIComponent(from));
     let rel = decodeURIComponent(u.pathname).replace(/^\//, '');
     if (u.pathname === '/') rel = 'Home.dc.html'; // vercel.json rewrite
+    else if (pageRewrites[u.pathname]) rel = pageRewrites[u.pathname]; // vercel.json rewrite to a content page
     if (rel.startsWith('api/')) return ok(area, `${from} → ${link}`, await routeExists(u.pathname + u.search), 'API route');
     if (u.pathname === '/download/mac') return ok(area, `${from} → ${link}`, rewrites.includes('/download/mac') && await routeExists('/download/mac'), 'download route (vercel.json rewrite)');
     // Vercel serves this route itself once Web Analytics is on for the project (scripts/build-site.mjs); it is never a file.
@@ -293,9 +296,9 @@ export async function checkLinks({ build = true, mode = 'automated' } = {}) {
     const sitemap = fileExists('sitemap.xml') ? fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8') : '';
     ok('seo', 'robots.txt lets crawlers in and names the sitemap', /^User-agent: \*$/m.test(robots) && /^Allow: \/$/m.test(robots) && !/^Disallow: \/\s*$/m.test(robots) && new RegExp(`^Sitemap: ${DEFAULT_ORIGIN.replace(/\./g, '\\.')}/sitemap\\.xml$`, 'm').test(robots));
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    ok('seo', 'sitemap.xml lists exactly the public pages', JSON.stringify(locs) === JSON.stringify(PUBLIC_PAGES.map(([p]) => DEFAULT_ORIGIN + p)), locs.join(' '));
-    for (const [p, f] of PUBLIC_PAGES) {
-      ok('seo', `sitemap ${p} → ${f} is served`, fileExists(f));
+    ok('seo', 'sitemap.xml lists exactly the public pages and the content pages', JSON.stringify(locs) === JSON.stringify(SITEMAP_PAGES().map(([p]) => DEFAULT_ORIGIN + p)), locs.join(' '));
+    for (const [p, f] of SITEMAP_PAGES()) {
+      ok('seo', `sitemap ${p} → ${f} is served`, fileExists(f) && (p.endsWith('.html') || p === '/' || pageRewrites[p] === f));
       ok('seo', `${f}: canonical ${DEFAULT_ORIGIN}${p}, absolute share image`, (src[f] || '').includes(`<link rel="canonical" href="${DEFAULT_ORIGIN}${p}">`) && (src[f] || '').includes(`<meta property="og:image" content="${DEFAULT_ORIGIN}/icons/og-image.png">`));
     }
     const listedNoindex = pages.filter(f => /<meta name="robots" content="noindex/.test(src[f] || '') && locs.some(l => decodeURIComponent(l).endsWith('/' + f)));

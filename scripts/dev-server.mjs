@@ -40,6 +40,8 @@ export async function startDevServer({ port = 8787, build = true, quiet = false,
   const pageHeaders = Object.fromEntries(rule.headers.map(h => [h.key, h.value]));
   const exactHeaders = (p) => Object.fromEntries(vercel.headers.filter(h => h.source === p).flatMap(h => h.headers.map(x => [x.key, x.value])));
   const apiHits = [];
+  // vercel.json rewrites that land on a page file (the content pages: /faq → /faq.html, …); served the same way here.
+  const pageRewrites = Object.fromEntries((vercel.rewrites || []).filter(r => /\.html$/.test(r.destination)).map(r => [r.source, r.destination]));
 
   const server = http.createServer(async (req, res) => {
     const u = new URL(req.url, origin);
@@ -70,6 +72,7 @@ export async function startDevServer({ port = 8787, build = true, quiet = false,
     }
     let p = decodeURIComponent(u.pathname);
     if (p === '/') p = '/Home.dc.html';
+    else if (pageRewrites[p]) p = pageRewrites[p];
     const f = path.join(DIST, p);
     const ok = f.startsWith(DIST + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile();
     res.writeHead(ok ? 200 : 404, { ...pageHeaders, ...exactHeaders(u.pathname), 'Cache-Control': 'no-store', 'Content-Type': ok ? (TYPES[path.extname(f)] || 'application/octet-stream') : TYPES['.html'] });
