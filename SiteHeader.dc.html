@@ -45,10 +45,10 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:100},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;&quot;,&quot;features&quot;,&quot;how&quot;,&quot;next&quot;,&quot;privacy&quot;,&quot;faq&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
+  state = { w: typeof window !== 'undefined' ? document.documentElement.clientWidth : 1440, menuOpen: false };
   rootRef = React.createRef();
   componentDidMount() {
-    this.onResize = () => this.setState({ w: window.innerWidth });
+    this.onResize = () => this.setState({ w: document.documentElement.clientWidth }); // not innerWidth: on a phone it can read 920 on a 384px screen mid-load and show the pill that doesn't fit
     this.onKey = (e) => { if (e.key === 'Escape' && this.state.menuOpen) this.setState({ menuOpen: false }); };
     window.addEventListener('resize', this.onResize);
     window.addEventListener('keydown', this.onKey);

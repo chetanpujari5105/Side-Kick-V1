@@ -157,9 +157,13 @@ test('controls: touch-action manipulation on links, buttons and role=button; use
   }
 });
 
-test('Home lays out from documentElement.clientWidth, never window.innerWidth (on a phone innerWidth grows with overflow)', () => {
-  // Galaxy S25 Ultra, Chrome 158: 5 of 18 loads read innerWidth 615 on a 384px screen and kept the wide diagram.
-  const js = read('Home.dc.html').split('<script data-dc-script')[1] || read('Home.dc.html');
-  assert.doesNotMatch(js, /window\.innerWidth/);
-  assert.equal(js.split('document.documentElement.clientWidth').length - 1, 2, 'the first render and every resize');
-});
+// Galaxy S25 Ultra, Chrome 158: Home read innerWidth 615 on a 384px screen on 5 of 18 loads and kept the wide diagram;
+// SiteHeader read 920 on 3 of 42 Home loads (it corrected on the next resize).
+for (const file of ['Home.dc.html', 'SiteHeader.dc.html']) {
+  test(`${file} lays out from documentElement.clientWidth, never window.innerWidth (on a phone innerWidth grows with overflow)`, () => {
+    const js = read(file).split('data-dc-script')[1];
+    assert.ok(js, 'component script found');
+    assert.doesNotMatch(js, /window\.innerWidth/);
+    assert.equal(js.split('document.documentElement.clientWidth').length - 1, 2, 'the first render and every resize');
+  });
+}
