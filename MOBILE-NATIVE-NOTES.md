@@ -82,10 +82,8 @@ The width-race counts come from a probe added to the test tab through DevTools t
 Screenshots (status bar cropped): `../mobile-native-shots-2026-12-09/hw/`. Keyboard screenshots were deleted because they showed autofill data.
 iOS-only behaviour (input focus zoom, safe-area notch, rubber-banding, `:active` on iOS) has not been checked on an iPhone.
 
-## After merging the SEO branch
-`scripts/content-pages.mjs` (SEO branch) writes its pages into `dist/` with their own `<head>` and an ungated
-`a:hover`. They need:
-- the same four head lines, with `/mobile.css` absolute, because they are served at clean paths like `/vs/…`;
-- their `a:hover` moved behind the query.
-
-`test/mobile-native.test.mjs` reads every built page, so it fails until both are done.
+## SEO branch (rebased onto seo/positioning-2026-12-09, f4ee0d9)
+`scripts/content-pages.mjs` writes its own `<head>` and STYLE for the 13 content pages. They now have the same four head
+lines (with `/mobile.css` absolute, because they are served at clean paths like `/vs/…`), no ungated `a:hover`, and
+44px header-logo and footer links. `test/mobile-native.test.mjs` reads every built page, and two mutants cover the
+content-pages head and hover. SiteFooter: SEO's `hint-placeholder-count="5"` with this branch's `gap:0`.
