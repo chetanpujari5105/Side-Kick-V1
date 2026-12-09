@@ -96,7 +96,7 @@ test('theme-color: one per colour scheme (or one, for this light-only site) matc
 test('mobile.css ships in both modes and every page links it', () => {
   for (const [mode, files] of Object.entries(BUILDS)) {
     assert.ok(files.css, `${mode}: dist/mobile.css missing`);
-    for (const [f, t] of pages(files)) assert.equal(t.split('<link rel="stylesheet" href="mobile.css">').length, 2, `${mode} ${f}: link mobile.css once`);
+    for (const [f, t] of pages(files)) assert.equal((t.match(/<link rel="stylesheet" href="\/?mobile\.css">/g) || []).length, 1, `${mode} ${f}: link mobile.css once`); // /mobile.css on pages served at clean paths
   }
 });
 
