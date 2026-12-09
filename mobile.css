@@ -6,6 +6,8 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-
 
 /* viewport-fit=cover lets the page run under a landscape notch: pad the content back out (0px where there is none). */
 body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+/* With viewport-fit=cover, Android 15+ Chrome draws under the navigation bar: keep the footer's last line above it. */
+footer{padding-bottom:env(safe-area-inset-bottom,0px)}
 
 /* No double-tap-zoom wait on controls, so a tap fires at once. */
 a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
@@ -13,9 +15,10 @@ a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
 /* A long press on a control must not select its label or open the callout. Content links keep their menu. */
 button,summary,[role=button],[role=tab]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 
-/* Press feedback when the finger lands, not on release. 150ms and this curve are the site's --lift and --ease. */
+/* Press feedback when the finger lands, not on release. 150ms and this curve are the site's --lift and --ease.
+   !important: Get Sidekick's send button sets an inline opacity (1, or .85 while busy and disabled). */
 a,button,summary,[role=button],[role=tab]{transition:opacity 150ms cubic-bezier(.22,1,.36,1)}
-a:active,button:active:not(:disabled),summary:active,[role=button]:active,[role=tab]:active{opacity:.7}
+a:active,button:active:not(:disabled),summary:active,[role=button]:active,[role=tab]:active{opacity:.7!important}
 
 /* A swipe that reaches the end of a sideways strip (Home's feature tabs, the Support menu) stays in the strip. */
 nav,[role=tablist]{overscroll-behavior-x:contain}

@@ -24,14 +24,16 @@ visible text and scripts were compared before and after in both modes, and they 
 
 ## Why each rule
 - **`viewport-fit=cover`:** the page paints under the notch. `body` pads its sides with
-  `env(safe-area-inset-left/right, 0px)`, so text never sits under a landscape notch. There are no fixed or sticky
-  bars, so nothing else needs insets.
+  `env(safe-area-inset-left/right, 0px)`, so text never sits under a landscape notch. `footer` adds
+  `env(safe-area-inset-bottom, 0px)`, because Android 15+ Chrome draws under the navigation bar once the page uses
+  `cover`. There are no fixed or sticky bars, so nothing else needs insets.
 - **`interactive-widget=resizes-content`:** on Android Chrome the keyboard shrinks the layout instead of covering
   the form.
 - **Zoom:** never locked. Text fields were already 17px; the test keeps them at 16px or more.
 - **Hover:** a tap on a touch screen leaves `:hover` applied until the next tap. Every hover is now behind
   `(hover: hover) and (pointer: fine)`. Touch gets `:active` instead: opacity .7 over 150ms with
-  `cubic-bezier(.22,1,.36,1)` (the site's `--lift` and `--ease` from the Handoff).
+  `cubic-bezier(.22,1,.36,1)` (the site's `--lift` and `--ease` from the Handoff). The `!important` beats
+  the inline opacity on Get Sidekick's send button.
 - **`touch-action: manipulation`** on controls: no double-tap-zoom wait before a click.
 - **`user-select: none` and `-webkit-touch-callout: none`:** on buttons, summaries and tabs only. Links and body
   text stay selectable and keep their long-press menu.
