@@ -16,7 +16,7 @@ import releases from '../data/releases.json' with { type: 'json' };
 import roadmap from '../server/roadmap-ids.json' with { type: 'json' };
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.txt': 'text/plain' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.txt': 'text/plain' };
 
 // mode 'automated' (default): the real API on fake adapters. mode 'manual': the SITE_MODE=manual build, and every
 // /api/* request is a 404 that is also recorded in apiHits (a manual site must never make one).

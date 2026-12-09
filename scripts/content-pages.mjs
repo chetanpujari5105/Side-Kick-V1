@@ -44,6 +44,19 @@ const UL = (items) => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
 const OL = (items) => `<ol>${items.map(i => `<li>${i}</li>`).join('')}</ol>`;
 const A = (href, label) => `<a href="${esc(href)}"${/^https?:/.test(href) ? ' rel="noopener noreferrer"' : ''}>${esc(label)}</a>`;
 const S = (h, ...body) => ({ h, body: body.join('\n') });
+// Real screenshots of the shipped Mac app (2.1.2) with the Play build, made with demo content only; every private
+// region was masked and checked by text recognition before export (research/screenshots/final-2026-12-09/website).
+// w and h are the file's pixels; pages show them at half size (2x). test/content-pages.test.mjs reads each file's
+// header and checks the numbers, so a resized file can't ship with the wrong box.
+export const SHOTS = {
+  mirror: { src: '/images/screens/mirror.webp', w: 720, h: 1108, alt: 'Sidekick’s Mirror pane on a Mac, showing a waterfall photo open on the phone’s screen, with Capture, Refresh, Record, Transfer and Rotation controls beside it.' },
+  notifications: { src: '/images/screens/notifications.webp', w: 1600, h: 590, alt: 'Sidekick’s Notifications pane on a Mac listing two notifications from the phone: Weekend plans from Asha, and Your parcel is out for delivery.' },
+  files: { src: '/images/screens/files.webp', w: 1600, h: 1020, alt: 'Sidekick’s Files pane on a Mac after sending Trip-plan.pdf and Trip-poster.png to the phone, both marked as arrived with the checksum matched.' },
+  clipboard: { src: '/images/screens/clipboard.webp', w: 1600, h: 578, alt: 'Sidekick’s Clipboard pane on a Mac with two lines copied on the Mac and sent to the phone: Meeting moved to Thursday, 4 pm, and a packing list.' },
+  photos: { src: '/images/screens/photos.webp', w: 960, h: 502, alt: 'Sidekick’s Photos pane on a Mac showing a phone album as a grid of photos and two short videos.' }
+};
+// Every screenshot sits below the fold (after the steps), so all of them load lazily.
+export const FIG = (k) => { const x = SHOTS[k]; return `<figure><img src="${x.src}" alt="${esc(x.alt)}" width="${x.w / 2}" height="${x.h / 2}" loading="lazy" decoding="async"></figure>`; };
 export const PRICE = 'Free during the beta; we’ll tell you before anything changes.';
 
 // What every page needs said once, near the end: the limits (positioning §5), written from releases.json.
@@ -61,7 +74,7 @@ const GUIDES = (R) => [
         'Install Sidekick on your Mac and on your Android phone, and scan the pairing code on the Mac with the phone. You only pair once.',
         'On the Mac, open Mirror. Android asks on the phone whether to allow screen sharing: tap Start now. It asks every time a mirroring session starts, and no app can remember that for you.',
         'To tap, swipe and type from the Mac, turn on Sidekick in the phone’s Accessibility settings. Sidekick explains what it reads first, you turn it on yourself, and you can turn it off at any time.'
-      ])),
+      ]), FIG('mirror')),
       S('What you can do', UL(['Three quality presets', 'A floating window', 'Save a still of the screen', 'Click, scroll and type on the phone from the Mac'])),
       S('What it can’t do', UL([
         'Banking apps, protected video and the lock screen show as blank while mirroring. Android blanks them, and Sidekick tells you when it happens.',
@@ -81,7 +94,7 @@ const GUIDES = (R) => [
         'Install Sidekick on your Mac and your Android phone, and pair them by scanning the code on the Mac.',
         'On the phone, allow Sidekick to read notifications when it asks. It explains why first, and you can say Not now.',
         'Notifications now arrive on the Mac. Dismiss one on the Mac and it’s dismissed on the phone.'
-      ])),
+      ]), FIG('notifications')),
       S('What you can do', UL(['Read notifications on the Mac', 'Reply where the app offers a reply, including many chat apps', 'Use the actions an app offers', 'Dismiss on the Mac, dismissed on the phone'])),
       S('What it can’t do', UL([
         'Replying answers the notification. It isn’t a full client for the chat app.',
@@ -100,7 +113,7 @@ const GUIDES = (R) => [
         'Install Sidekick on your Mac and your phone, and pair them by scanning the code on the Mac.',
         'On the phone, choose the folders you want to share with the Mac. Only those can be browsed.',
         'On the Mac, browse those folders and your photos and videos, save the ones you want, and drop files onto Sidekick to send them to the phone. Files you send land in Download/ConnectSuite on the phone.'
-      ])),
+      ]), FIG('files')),
       S('Photos and videos', P('Browse your phone’s photos and videos by album, open them full-window, select several and save them to the Mac, or drag them to Finder.')),
       S('When the USB cable doesn’t work', P('Sidekick doesn’t use the cable at all. It sends files over your local network, so a phone that doesn’t show up on the Mac over USB doesn’t stop it. Both devices only need to be on the same Wi-Fi, or the Mac on your phone’s hotspot.')),
       S('What it can’t do', UL([
@@ -117,7 +130,7 @@ const GUIDES = (R) => [
     h1: 'Copy on your Mac, paste on your Android phone, and back', nav: 'Copy and paste',
     lead: 'Sidekick shares your clipboard in both directions. Mac to phone works on its own; phone to Mac works the way Android allows, which is explained below.',
     sections: [
-      S('Mac to phone', P('Text you copy on the Mac reaches the phone, which offers it in a notification: tap to use it. If you prefer, let it apply by itself in Sidekick’s settings on the phone.')),
+      S('Mac to phone', P('Text you copy on the Mac reaches the phone, which offers it in a notification: tap to use it. If you prefer, let it apply by itself in Sidekick’s settings on the phone.'), FIG('clipboard')),
       S('Phone to Mac', P('Text you copy on the phone comes across while Sidekick is open on the phone. You can also select text in most apps and choose Send to Mac from the text toolbar. Some apps, such as chat apps’ message bubbles, show their own menu instead of Android’s, and Send to Mac can’t appear there: open Sidekick to send from those.'), P('Why only then: since Android 10, apps can’t read the clipboard in the background. That’s Android’s rule for every app, not a Sidekick setting.')),
       S('History', P('Clipboard history is searchable and stays in memory only. It isn’t written to disk.')),
       getIt(R)
@@ -303,6 +316,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 h1{font:800 clamp(38px,5vw,60px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-0.04em;margin:24px 0 20px}
 h2{font:800 clamp(26px,3vw,34px)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-0.03em;margin:44px 0 14px}
 .lead{font-size:19px;color:#55526B;max-width:720px}li{margin:0 0 8px}
+figure{margin:28px 0}figure img{display:block;max-width:100%;height:auto;border-radius:14px;border:1px solid rgba(23,20,46,0.12);background:#fff}
 table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid rgba(23,20,46,0.12)}thead th{border-top:0;background:#EDE9DF}
 @media (max-width:640px){table,tbody,tr,th,td{display:block}thead{display:none}tbody th{background:#EDE9DF}td{border-top:0;padding-top:6px}td::before{content:attr(data-label);display:block;font-weight:600;color:#55526B;font-size:14px}}
 footer{margin-top:72px;background:#EDE9DF;padding:40px 0;font-size:15px;color:#55526B}footer nav{display:flex;flex-wrap:wrap;gap:32px 56px}footer nav div{display:flex;flex-direction:column;gap:6px;min-width:150px}footer strong{color:#17142E}`;
