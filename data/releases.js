@@ -3,7 +3,7 @@
 window.SK_RELEASES = {
   "version": "2.1.2",
   "mac": {
-    "minOS": "macOS 11.0 (Big Sur) or later",
+    "minOS": "macOS 12 (Monterey) or later",
     "betaDriveUrl": "https://drive.google.com/drive/folders/1dKfJlOaXiSCCwgYlXflQ8HTDWv8lIbhL",
     "builds": {
       "arm64": {

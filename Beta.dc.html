@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -78,7 +78,7 @@ a:hover{color:#3A22B8;}
 <h1 style="margin:0 0 16px;font:800 52px/1 'Bricolage Grotesque',sans-serif;">Install the beta.</h1>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;">For people invited to the Sidekick beta. Install the Mac app, then the phone app, then pair them with one scan.</p>
 <h2 style="margin:28px 0 12px;font:800 30px/1.1 'Bricolage Grotesque',sans-serif;">Mac</h2>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.6;">Apple silicon only: a Mac with M1 or later, on macOS 11.0 (Big Sur) or later. Apple menu › About This Mac shows “Chip” on these Macs. If it shows “Processor”, this beta won't run on it.</p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.6;">Apple silicon only: a Mac with M1 or later, on macOS 12 (Monterey) or later. Apple menu › About This Mac shows “Chip” on these Macs. If it shows “Processor”, this beta won't run on it.</p>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;"><a href="https://drive.google.com/drive/folders/1dKfJlOaXiSCCwgYlXflQ8HTDWv8lIbhL" rel="noopener noreferrer" style="font-weight:600;">Open the download folder (Google Drive)</a></p>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;">Download Sidekick-2.1.2-arm64.dmg from that folder.</p>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;">File: <code>Sidekick-2.1.2-arm64.dmg</code> · Size: 121.8 MB</p>
@@ -114,7 +114,7 @@ a:hover{color:#3A22B8;}
 <h1 style="margin:0 0 16px;font:800 52px/1 'Bricolage Grotesque',sans-serif;">Install the beta.</h1>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;">For people invited to the Sidekick beta. Install the Mac app, then the phone app, then pair them with one scan.</p>
 <h2 style="margin:28px 0 12px;font:800 30px/1.1 'Bricolage Grotesque',sans-serif;">Mac</h2>
-<p style="margin:0 0 14px;font-size:17px;line-height:1.6;">Apple silicon only: a Mac with M1 or later, on macOS 11.0 (Big Sur) or later. Apple menu › About This Mac shows “Chip” on these Macs. If it shows “Processor”, this beta won't run on it.</p>
+<p style="margin:0 0 14px;font-size:17px;line-height:1.6;">Apple silicon only: a Mac with M1 or later, on macOS 12 (Monterey) or later. Apple menu › About This Mac shows “Chip” on these Macs. If it shows “Processor”, this beta won't run on it.</p>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;"><a href="/download/mac" rel="noopener noreferrer" style="font-weight:600;">Download Sidekick for Mac (.dmg)</a></p>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;">Apple silicon only. The download starts when you press the button.</p>
 <p style="margin:0 0 14px;font-size:17px;line-height:1.6;">File: <code>Sidekick-2.1.2-arm64.dmg</code> · Size: 121.8 MB</p>
@@ -158,7 +158,7 @@ class Component extends DCLogic {
       return /*AUTOMATED{*/direct(/*}AUTOMATED*/{
         intro: 'For people invited to the Sidekick beta. Install the Mac app, then the phone app, then pair them with one scan.',
         macTitle: 'Mac',
-        macNeed: 'Apple silicon only: a Mac with M1 or later, on ' + (R.mac && R.mac.minOS || 'macOS 11.0 or later') + '. Apple menu › About This Mac shows “Chip” on these Macs. If it shows “Processor”, this beta won\'t run on it.',
+        macNeed: 'Apple silicon only: a Mac with M1 or later, on ' + (R.mac && R.mac.minOS || 'macOS 12 or later') + '. Apple menu › About This Mac shows “Chip” on these Macs. If it shows “Processor”, this beta won\'t run on it.',
         driveUrl: R.mac && R.mac.betaDriveUrl || null,
         driveLabel: 'Open the download folder (Google Drive)',
         driveText: R.mac && R.mac.betaDriveUrl ? 'Download ' + file + ' from that folder.' : 'The download folder isn\'t available yet. Ask the person who invited you.',

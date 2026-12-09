@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -101,7 +101,7 @@ class Component extends DCLogic {
     const email = C.supportEmail, policyDraft = [C.publisher, C.publisherAddress, C.supportEmail, C.policyEffectiveDate].some(unset);
     return {
       setup: { label: 'Setup', pre: 'Set up ', mark: 'Sidekick', post: '.', intro: 'About ten clicks on the Mac and a few taps on the phone. You only pair once.', sections: [
-        S('What you need', { items: [I('A Mac', 'with Apple silicon (M1 or later) and macOS 11.0 (Big Sur) or later. Intel Macs aren\'t supported.'), I('An Android phone', 'with Android 10 or later.'), I('The same network', '— both on one Wi-Fi, or the Mac joined to the phone\'s hotspot.'), I('Both apps', invite ? '— the Mac app from the private link the person who invited you sends. ' + androidLine : /*AUTOMATED{*/(!invite && '— the Mac app from the Get Sidekick form (it downloads right away). ' + androidLine) || /*}AUTOMATED*/'— the Mac app from your download page (the link is in our email). ' + androidLine)] }),
+        S('What you need', { items: [I('A Mac', 'with Apple silicon (M1 or later) and macOS 12 (Monterey) or later. Intel Macs aren\'t supported.'), I('An Android phone', 'with Android 10 or later.'), I('The same network', '— both on one Wi-Fi, or the Mac joined to the phone\'s hotspot.'), I('Both apps', invite ? '— the Mac app from the private link the person who invited you sends. ' + androidLine : /*AUTOMATED{*/(!invite && '— the Mac app from the Get Sidekick form (it downloads right away). ' + androidLine) || /*}AUTOMATED*/'— the Mac app from your download page (the link is in our email). ' + androidLine)] }),
         S('Getting started', { paras: ['Four steps, in this order. You only do them once.'] }),
         S('1. Download', { paras: [invite ? 'Download Sidekick for your Mac from the private link the person who invited you sent.' : /*AUTOMATED{*/(!invite && 'Fill in the Get Sidekick form: the Mac app downloads right away. If it doesn\'t start, press Download again on that page.') || /*}AUTOMATED*/'Download Sidekick for your Mac from your download page. The link to it is in our email.'] }),
         S('2. Open it', { paras: ['Open the .dmg, drag Sidekick into Applications, then open Sidekick from Applications.', C.notarized ? 'macOS opens it normally.' : 'This build isn\'t notarized by Apple yet, so macOS says it could not verify the app. Choose Done. Open System Settings › Privacy & Security, scroll to the message about Sidekick and choose Open Anyway, enter your Mac password, then choose Open Anyway again in the dialog that follows. You only do this once, and you never need to turn off Gatekeeper.'] }),
