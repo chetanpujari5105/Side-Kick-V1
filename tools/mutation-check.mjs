@@ -103,6 +103,7 @@ const MUTANTS = [
   ["mobile: server text fields at 14px","server/pages.mjs","font:17px Inter,sans-serif}","font:14px Inter,sans-serif}", ['test/mobile-native.test.mjs']],
   ["mobile: no touch-action on controls","mobile.css","a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}","", ['test/mobile-native.test.mjs']],
   ["mobile: body text unselectable","mobile.css","button,summary,[role=button],[role=tab]{-webkit-user-select:none","body,button,summary,[role=button],[role=tab]{-webkit-user-select:none", ['test/mobile-native.test.mjs']],
+  ["mobile: Home reads innerWidth again (615px on a 384px phone)","Home.dc.html","this.setState({ w: document.documentElement.clientWidth })","this.setState({ w: window.innerWidth })", ['test/mobile-native.test.mjs']],
   ["mobile: tap flash back","mobile.css","-webkit-tap-highlight-color:transparent;","", ['test/mobile-native.test.mjs']]
 ];
 

@@ -291,10 +291,10 @@ a{color:#5B3DF5;}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, compW: 740, scW: 900, tab: 0, faq: 0 };
+  state = { w: typeof window !== 'undefined' ? document.documentElement.clientWidth : 1440, compW: 740, scW: 900, tab: 0, faq: 0 };
   compRef = React.createRef(); scRef = React.createRef(); diagRef = React.createRef();
   componentDidMount() {
-    this.onResize = () => this.setState({ w: window.innerWidth });
+    this.onResize = () => this.setState({ w: document.documentElement.clientWidth }); // not innerWidth: on a phone it grows with any overflow (615 at 384 on a Galaxy S25 Ultra) and the diagram then stays wide
     window.addEventListener('resize', this.onResize);
     if (window.ResizeObserver) {
       this.ro = new ResizeObserver(entries => entries.forEach(e => {

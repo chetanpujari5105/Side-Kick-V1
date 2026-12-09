@@ -156,3 +156,10 @@ test('controls: touch-action manipulation on links, buttons and role=button; use
     assert.match(css, /-webkit-tap-highlight-color:\s*transparent/, `${where}: tap highlight`);
   }
 });
+
+test('Home lays out from documentElement.clientWidth, never window.innerWidth (on a phone innerWidth grows with overflow)', () => {
+  // Galaxy S25 Ultra, Chrome 158: 5 of 18 loads read innerWidth 615 on a 384px screen and kept the wide diagram.
+  const js = read('Home.dc.html').split('<script data-dc-script')[1] || read('Home.dc.html');
+  assert.doesNotMatch(js, /window\.innerWidth/);
+  assert.equal(js.split('document.documentElement.clientWidth').length - 1, 2, 'the first render and every resize');
+});
