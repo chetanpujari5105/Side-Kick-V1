@@ -2,6 +2,8 @@
 // LOCAL PATCH (2026-10-15, Handoff §11): React and ReactDOM load from vendor/react-18.3.1/ on this site
 // instead of unpkg.com (same files, same SRI hashes), and the Babel loader is disabled because no page uses
 // a JSX x-import. Re-apply this if support.js is ever regenerated.
+// LOCAL PATCH (2026-12-09, MOBILE-NATIVE-NOTES.md): style-hover="" rules go inside @media (hover: hover) and
+// (pointer: fine) in createPseudoSheet, so a tap on a phone never leaves a hover stuck on. Re-apply it too.
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -1569,8 +1571,9 @@
       const cls = "scp" + (n++).toString(36);
       const isPseudoElement = pseudo === "before" || pseudo === "after";
       const sel = isPseudoElement ? "." + cls + "::" + pseudo : "." + cls + ":" + pseudo;
+      const rule = sel + "{" + (isPseudoElement ? css : importantify(css)) + "}";
       el.sheet.insertRule(
-        sel + "{" + (isPseudoElement ? css : importantify(css)) + "}",
+        pseudo === "hover" ? "@media (hover: hover) and (pointer: fine){" + rule + "}" : rule,
         el.sheet.cssRules.length
       );
       cache.set(k, cls);

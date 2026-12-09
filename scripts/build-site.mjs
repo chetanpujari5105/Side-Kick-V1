@@ -65,7 +65,7 @@ if (manual) for (const f of fs.readdirSync(path.join(ROOT, 'manual')).filter(f =
   if (!pages.includes(f)) fail(`manual/${f} has no automated page of the same name to replace`);
   copy('manual/' + f, f);
 }
-for (const f of ['support.js', 'favicon.ico', 'fonts', 'icons', 'images', 'vendor', 'data/site-config.js', 'data/releases.js', 'data/roadmap-data.js', manual ? 'data/mailto.js' : 'data/api-client.js']) copy(f);
+for (const f of ['support.js', 'mobile.css', 'favicon.ico', 'fonts', 'icons', 'images', 'vendor', 'data/site-config.js', 'data/releases.js', 'data/roadmap-data.js', manual ? 'data/mailto.js' : 'data/api-client.js']) copy(f);
 fs.mkdirSync(path.join(OUT, 'LOGOS'));
 for (const f of fs.readdirSync(path.join(ROOT, 'LOGOS'))) if (f !== 'head_logo1.png') copy('LOGOS/' + f);
 // The email logo (launch log Part 11): the HTML emails load it from https://<site>/email/logo.png. Automated only (the

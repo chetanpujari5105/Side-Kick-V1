@@ -1,0 +1,27 @@
+/* Phone behaviour shared by every page (linked from each page's <head>; why: MOBILE-NATIVE-NOTES.md). Server pages
+   (server/pages.mjs) can't link it under their nonce-only CSP and carry the same rules in MOBILE_STYLE. */
+
+/* The browser's grey/blue tap flash fights the press feedback below; no font inflation in landscape. */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* viewport-fit=cover lets the page run under a landscape notch: pad the content back out (0px where there is none). */
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+
+/* No double-tap-zoom wait on controls, so a tap fires at once. */
+a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
+
+/* A long press on a control must not select its label or open the callout. Content links keep their menu. */
+button,summary,[role=button],[role=tab]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* Press feedback when the finger lands, not on release. 150ms and this curve are the site's --lift and --ease. */
+a,button,summary,[role=button],[role=tab]{transition:opacity 150ms cubic-bezier(.22,1,.36,1)}
+a:active,button:active:not(:disabled),summary:active,[role=button]:active,[role=tab]:active{opacity:.7}
+
+/* A swipe that reaches the end of a sideways strip (Home's feature tabs, the Support menu) stays in the strip. */
+nav,[role=tablist]{overscroll-behavior-x:contain}
+
+/* Every :hover lives here, behind the capability query: a tap must not leave a hover stuck on. The runtime's
+   style-hover="" rules get the same query in support.js. */
+@media (hover:hover) and (pointer:fine){
+  a:hover{color:#3A22B8}
+}

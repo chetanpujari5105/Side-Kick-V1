@@ -18,10 +18,19 @@ a.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;bord
 code.tok{display:block;font:13.5px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;background:#F6F3EC;border-radius:12px;padding:12px 14px;user-select:all}
 button.sec{min-height:44px;padding:0 18px;background:#fff;font-size:15px}ol{margin:0;padding-left:22px}details summary{cursor:pointer;font-weight:600}`;
 
+// mobile.css for these pages (the nonce-only CSP blocks a stylesheet link). Kept out of STYLE: STYLE is also FORM_STYLE,
+// which the build scopes under .skf inside the static Get Sidekick page, and that page links mobile.css itself.
+const MOBILE_STYLE = `html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+a,button,summary,label{touch-action:manipulation}button,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+a,button,summary{transition:opacity 150ms cubic-bezier(.22,1,.36,1)}a:active,button:active:not(:disabled),summary:active{opacity:.7}`;
+
 function shell({ title, nonce, body, siteKey }) {
   const ts = siteKey && siteKey !== 'local-dev-fake' ? `<script nonce="${nonce}" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>` : '';
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><title>${esc(title)} · Sidekick</title><style nonce="${nonce}">${STYLE}</style>${ts}</head>
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#F6F3EC"><meta name="color-scheme" content="light">
+<meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><title>${esc(title)} · Sidekick</title><style nonce="${nonce}">${STYLE}
+${MOBILE_STYLE}</style>${ts}</head>
 <body><main id="main">${body}<p><a href="/">Sidekick home</a> · <a href="/Support.dc.html#help">Help</a></p><p class="tm">Android is a trademark of Google LLC.</p></main></body></html>`;
 }
 
