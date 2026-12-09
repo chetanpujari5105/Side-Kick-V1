@@ -105,6 +105,8 @@ const MUTANTS = [
   ["mobile: body text unselectable","mobile.css","button,summary,[role=button],[role=tab]{-webkit-user-select:none","body,button,summary,[role=button],[role=tab]{-webkit-user-select:none", ['test/mobile-native.test.mjs']],
   ["mobile: Home reads innerWidth again (615px on a 384px phone)","Home.dc.html","this.setState({ w: document.documentElement.clientWidth })","this.setState({ w: window.innerWidth })", ['test/mobile-native.test.mjs']],
   ["mobile: SiteHeader reads innerWidth again (920px on a 384px phone)","SiteHeader.dc.html","this.setState({ w: document.documentElement.clientWidth })","this.setState({ w: window.innerWidth })", ['test/mobile-native.test.mjs']],
+  ["mobile: content pages lose the mobile head (old viewport, no mobile.css)","scripts/content-pages.mjs","<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content\">\n<meta name=\"theme-color\" content=\"#F6F3EC\">\n<meta name=\"color-scheme\" content=\"light\">\n<link rel=\"stylesheet\" href=\"/mobile.css\">","<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">", ['test/mobile-native.test.mjs']],
+  ["mobile: content pages get an ungated a:hover back","scripts/content-pages.mjs","a{color:#5B3DF5;text-underline-offset:4px}.skip","a{color:#5B3DF5;text-underline-offset:4px}a:hover{color:#3A22B8}.skip", ['test/mobile-native.test.mjs']],
   ["mobile: tap flash back","mobile.css","-webkit-tap-highlight-color:transparent;","", ['test/mobile-native.test.mjs']]
 ];
 

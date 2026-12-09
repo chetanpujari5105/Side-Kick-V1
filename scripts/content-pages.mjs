@@ -308,7 +308,7 @@ export function contentPages() {
 }
 
 const STYLE = `*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#17142E;background:#F6F3EC;line-height:1.6;font-size:17px}
-a{color:#5B3DF5;text-underline-offset:4px}a:hover{color:#3A22B8}.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;padding:8px 12px;z-index:9}
+a{color:#5B3DF5;text-underline-offset:4px}.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;padding:8px 12px;z-index:9}
 header,main,footer>div{max-width:920px;margin:0 auto;padding:0 clamp(20px,4.5vw,40px)}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
 .brand{display:flex;align-items:center;gap:10px;color:#17142E;text-decoration:none;font:700 24px/1 'Bricolage Grotesque',sans-serif}
@@ -331,7 +331,10 @@ export function renderContentPage(page, pages, origin) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#F6F3EC">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="/mobile.css">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${url}">
