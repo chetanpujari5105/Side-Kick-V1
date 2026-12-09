@@ -67,13 +67,16 @@ test('automated build: each guide shows one screenshot, lazy, with its alt text 
 
 test('home: the Photos card shows the real screenshot, lazy, with SHOTS.photos’ alt text and half its pixels', () => {
   const src = fs.readFileSync(path.join(ROOT, 'Home.dc.html'), 'utf8');
-  const tags = (src.match(/<img\b[^>]*>/g) || []).filter(t => attr(t, 'src') === SHOTS.photos.src);
+  // Relative, like every other asset in the .dc.html pages, so it resolves wherever the page is served.
+  const rel = SHOTS.photos.src.replace(/^\//, '');
+  const tags = (src.match(/<img\b[^>]*>/g) || []).filter(t => attr(t, 'src') === rel);
   assert.equal(tags.length, 1, 'one Photos screenshot');
   const t = tags[0];
   assert.equal(attr(t, 'alt'), SHOTS.photos.alt);
   assert.equal(attr(t, 'width'), String(SHOTS.photos.w / 2));
   assert.equal(attr(t, 'height'), String(SHOTS.photos.h / 2));
   assert.equal(attr(t, 'loading'), 'lazy');
+  assert.ok(fs.existsSync(path.join(ROOT, rel)), `${rel} exists beside Home.dc.html`);
   assert.ok(src.indexOf(t) > src.indexOf('id="bento-h"'), 'below the fold, in the bento section');
 });
 
