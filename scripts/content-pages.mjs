@@ -311,7 +311,7 @@ const STYLE = `*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui
 a{color:#5B3DF5;text-underline-offset:4px}.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;padding:8px 12px;z-index:9}
 header,main,footer>div{max-width:920px;margin:0 auto;padding:0 clamp(20px,4.5vw,40px)}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
-.brand{display:flex;align-items:center;gap:10px;color:#17142E;text-decoration:none;font:700 24px/1 'Bricolage Grotesque',sans-serif}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;color:#17142E;text-decoration:none;font:700 24px/1 'Bricolage Grotesque',sans-serif}
 .cta{min-height:48px;padding:0 24px;border-radius:999px;background:#C6FF33;border:1.5px solid #17142E;color:#17142E;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
 h1{font:800 clamp(38px,5vw,60px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-0.04em;margin:24px 0 20px}
 h2{font:800 clamp(26px,3vw,34px)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-0.03em;margin:44px 0 14px}
@@ -319,7 +319,7 @@ h2{font:800 clamp(26px,3vw,34px)/1.1 'Bricolage Grotesque',sans-serif;letter-spa
 figure{margin:28px 0}figure img{display:block;max-width:100%;height:auto;border-radius:14px;border:1px solid rgba(23,20,46,0.12);background:#fff}
 table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid rgba(23,20,46,0.12)}thead th{border-top:0;background:#EDE9DF}
 @media (max-width:640px){table,tbody,tr,th,td{display:block}thead{display:none}tbody th{background:#EDE9DF}td{border-top:0;padding-top:6px}td::before{content:attr(data-label);display:block;font-weight:600;color:#55526B;font-size:14px}}
-footer{margin-top:72px;background:#EDE9DF;padding:40px 0;font-size:15px;color:#55526B}footer nav{display:flex;flex-wrap:wrap;gap:32px 56px}footer nav div{display:flex;flex-direction:column;gap:6px;min-width:150px}footer strong{color:#17142E}`;
+footer{margin-top:72px;background:#EDE9DF;padding:40px 0;font-size:15px;color:#55526B}footer nav{display:flex;flex-wrap:wrap;gap:32px 56px}footer nav div{display:flex;flex-direction:column;gap:0;min-width:150px}footer strong{color:#17142E}footer nav a{min-height:44px;display:flex;align-items:center}`;
 
 export function renderContentPage(page, pages, origin) {
   const C = siteConfig();
