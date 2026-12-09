@@ -14,7 +14,7 @@
   <div style="max-width:1440px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,4.5vw,64px) 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:48px;">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;">
       <div style="display:flex;flex-direction:column;gap:20px;max-width:360px;">
-        <a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;color:#17142E;text-decoration:none;">
+        <a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;color:#17142E;text-decoration:none;min-height:44px;">
           <img src="LOGOS/head_logo.png" alt="" style="width:48px;height:24px;object-fit:contain;">
           <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:700;letter-spacing:-0.03em;">Sidekick</span>
         </a>
@@ -29,10 +29,10 @@
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,6vw,96px);">
         <sc-for list="{{ cols }}" as="c" hint-placeholder-count="5">
-          <nav aria-label="{{ c.title }}" style="display:flex;flex-direction:column;gap:4px;min-width:140px;">
+          <nav aria-label="{{ c.title }}" style="display:flex;flex-direction:column;gap:0;min-width:140px;">
             <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#55526B;padding-bottom:8px;">{{ c.title }}</span>
             <sc-for list="{{ c.links }}" as="l" hint-placeholder-count="4">
-              <a href="{{ l.href }}" style="color:#17142E;text-decoration:none;font-size:16px;font-weight:500;min-height:36px;display:flex;align-items:center;" style-hover="color:#3A22B8;text-decoration:underline;text-underline-offset:5px;">{{ l.label }}</a>
+              <a href="{{ l.href }}" style="color:#17142E;text-decoration:none;font-size:16px;font-weight:500;min-height:44px;display:flex;align-items:center;" style-hover="color:#3A22B8;text-decoration:underline;text-underline-offset:5px;">{{ l.label }}</a>
             </sc-for>
           </nav>
         </sc-for>

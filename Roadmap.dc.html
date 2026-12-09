@@ -111,7 +111,7 @@ a{color:#5B3DF5;}
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <label for="sg-email" style="font-size:15px;font-weight:600;">Email <span style="font-weight:400;color:#55526B;">(optional)</span></label>
-          <input id="sg-email" type="email" autoComplete="email" value="{{ email }}" onChange="{{ onEmail }}" aria-invalid="{{ emInv }}" aria-describedby="{{ emDesc }}" style="height:54px;padding:0 16px;border-radius:14px;border:1.5px solid {{ emBorder }};font:400 17px Inter,sans-serif;color:#17142E;box-sizing:border-box;width:100%;" style-focus="outline:none;border-color:#5B3DF5;box-shadow:0 0 0 4px #E8E2FF;">
+          <input id="sg-email" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck="false" enterKeyHint="send" value="{{ email }}" onChange="{{ onEmail }}" aria-invalid="{{ emInv }}" aria-describedby="{{ emDesc }}" style="height:54px;padding:0 16px;border-radius:14px;border:1.5px solid {{ emBorder }};font:400 17px Inter,sans-serif;color:#17142E;box-sizing:border-box;width:100%;" style-focus="outline:none;border-color:#5B3DF5;box-shadow:0 0 0 4px #E8E2FF;">
           <sc-if value="{{ emErr }}"><span id="sg-em-e" style="font-size:14.5px;color:#B3341F;display:flex;gap:6px;align-items:center;"><span style="font-family:'Material Symbols Rounded';font-size:17px;">error</span>{{ emErr }}</span></sc-if>
         </div>
         <sc-if value="{{ real }}"><div role="group" aria-label="Human check" ref="{{ botRef }}" style="min-height:65px;font-size:14.5px;color:#55526B;"></div></sc-if>

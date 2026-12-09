@@ -95,7 +95,7 @@ a{color:#5B3DF5;}
           <span id="sum-h" style="font-size:15px;font-weight:600;color:#17142E;">Checksum <span style="font-weight:400;color:#55526B;">(optional, to check your download)</span></span>
           <sc-if value="{{ noMacSha }}"><span style="font-size:14.5px;line-height:1.5;color:#55526B;">The checksum appears here once the beta build is staged.</span></sc-if>
           <sc-if value="{{ mac.sha }}"><code style="font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.5;word-break:break-all;background:#FFFFFF;border-radius:10px;padding:8px 10px;">{{ mac.sha }}</code></sc-if>
-          <sc-if value="{{ mac.sha }}"><button type="button" onClick="{{ copyMac }}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #17142E;background:#FFFFFF;color:#17142E;font:600 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px;"><span style="font-family:'Material Symbols Rounded';font-size:17px;">{{ copyMacIcon }}</span>{{ copyMacLabel }}</button></sc-if>
+          <sc-if value="{{ mac.sha }}"><button type="button" onClick="{{ copyMac }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #17142E;background:#FFFFFF;color:#17142E;font:600 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px;"><span style="font-family:'Material Symbols Rounded';font-size:17px;">{{ copyMacIcon }}</span>{{ copyMacLabel }}</button></sc-if>
         </div>
       </details>
     </section>

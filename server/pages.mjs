@@ -119,8 +119,8 @@ export function signupFormHtml() {
 function signupForm({ values, errors, siteKey, inv, err, chip }) {
   return `<form class="card" method="post" action="/api/get-sidekick" novalidate>
 <button type="submit" disabled hidden aria-hidden="true" tabindex="-1"></button>
-<div class="f"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" value="${esc(values.name)}"${inv('name')}>${err('name')}</div>
-<div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" value="${esc(values.email)}"${inv('email')}>${err('email')}</div>
+<div class="f"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="${esc(values.name)}"${inv('name')}>${err('name')}</div>
+<div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="${esc(values.email)}"${inv('email')}>${err('email')}</div>
 <p class="hint m0">For Macs with Apple silicon (M1 or later).</p>
 <label class="row"><input id="f-privacy" type="checkbox" name="privacyAccepted" value="on"${values.privacyAccepted ? ' checked' : ''}${inv('privacyAccepted')}> <span>I've read the <a href="/Support.dc.html#privacy">Privacy Policy</a>. (required)</span></label>${err('privacyAccepted')}
 <label class="row"><input type="checkbox" name="marketingOptIn" value="on"${values.marketingOptIn ? ' checked' : ''}> <span>Email me Sidekick updates. (optional — we'll ask you to confirm)</span></label>
