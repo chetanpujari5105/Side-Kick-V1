@@ -117,7 +117,15 @@ const MUTANTS = [
   ["hero: Messages back in the Mac sidebar", "MacWindow.dc.html", "      ['notifications','Notifications','notifications'],", "      ['chat_bubble','Messages','messages'],['notifications','Notifications','notifications'],", ['test/hero-mockup.test.mjs']],
   ["hero: the phone feed shows an SMS again", "PhoneScreen.dc.html", "{icon:'chat_bubble',app:'Chat',ago:'now',title:'Market crew'", "{icon:'sms',app:'Messages',ago:'now',title:'Sam Okafor'", ['test/hero-mockup.test.mjs']],
   ["hero: the light window passes as the app itself", "MacWindow.dc.html", "Illustration styled after Sidekick for Mac in its Light appearance: ", "Sidekick for Mac, ", ['test/hero-mockup.test.mjs']],
-  ["hero: phone labels back to 3.56:1", "PhoneScreen.dc.html", "font-size:10.5px;color:#8E919D;\">Address", "font-size:10.5px;color:#6B6E7A;\">Address", ['test/hero-mockup.test.mjs']]
+  ["hero: phone labels back to 3.56:1", "PhoneScreen.dc.html", "t2: '#9A9CA8', t3: '#8E919D'", "t2: '#9A9CA8', t3: '#6B6E7A'", ['test/hero-mockup.test.mjs']],
+  ["hero phone: back to the dark app theme", "Home.dc.html", " screen=\"devices\" theme=\"light\" hint-size", " screen=\"devices\" hint-size", ['test/hero-phone.test.mjs']],
+  ["hero phone: light card edge fades below 3:1", "PhoneScreen.dc.html", "t3: '#6A6780', line: 'rgba(23,20,46,0.55)'", "t3: '#6A6780', line: 'rgba(23,20,46,0.40)'", ['test/hero-phone.test.mjs']],
+  ["hero phone: light theme left to browser dark modes", "PhoneScreen.dc.html", "light: { scheme: 'only light'", "light: { scheme: 'normal'", ['test/hero-phone.test.mjs']],
+  ["hero phone: the app theme drifts (Download's phone changes)", "PhoneScreen.dc.html", "bezel: '#1B1B1D', screen: '#0A0A0A'", "bezel: '#1B1B1D', screen: '#17142E'", ['test/hero-phone.test.mjs']],
+  ["hero phone: the photo goes back to an arrow", "PhoneScreen.dc.html", "<img src=\"images/hero/phone-photo.webp\" alt=\"\" width=\"34\" height=\"34\" decoding=\"async\" style=\"width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none;\">", "<span style=\"width:34px;height:34px;font-family:'Material Symbols Rounded';\">north_east</span>", ['test/hero-phone.test.mjs']],
+  ["hero phone: the lower third is empty again", "PhoneScreen.dc.html", "No other devices found on this Wi-Fi.", "", ['test/hero-phone.test.mjs']],
+  ["hero phone: the light phone passes as the app itself", "PhoneScreen.dc.html", "Illustration styled after Sidekick for Android: ", "Sidekick for Android, ", ['test/hero-phone.test.mjs']],
+  ["hero phone: small screens cut the phone's ink base", "Home.dc.html", "compClip: mid ? 'visible' : 'clip visible',", "compClip: mid ? 'visible' : 'clip',", ['test/hero-phone.test.mjs']]
 ];
 
 const skip = new Set(['.git', 'node_modules', 'dist']);
