@@ -359,7 +359,7 @@ class Component extends DCLogic {
     return {
       compRef: this.compRef, scRef: this.scRef, diagRef: this.diagRef,
       heroCols: wide ? 'minmax(0,1fr) minmax(0,740px)' : 'minmax(0,1fr)',
-      compScale, compH: Math.round(700 * compScale) + 'px', compClip: mid ? 'visible' : 'clip',
+      compScale, compH: Math.round(700 * compScale) + 'px', compClip: mid ? 'visible' : 'clip visible',
       tabs, tab: TABS[tab], activeTabId: 'feat-tab-' + tab,
       onTabKey: (e) => {
         const n = TABS.length; let i = tab;
