@@ -52,22 +52,22 @@ a{color:#5B3DF5;}
     </div>
     <p style="margin:0;font-size:15px;line-height:1.5;color:#55526B;padding-top:20px;border-top:1px solid rgba(23,20,46,0.1);">For Macs with Apple silicon on macOS 12 (Monterey) or later, and Android 10 or later. Both apps required. Free during the beta; we’ll tell you before anything changes.</p>
   </div>
-  <div ref="{{ compRef }}" style="width:100%;max-width:740px;justify-self:center;position:relative;height:{{ compH }};">
+  <div ref="{{ compRef }}" style="width:100%;max-width:740px;justify-self:center;position:relative;height:{{ compH }};overflow:{{ compClip }};">
     <div style="position:absolute;left:0;top:0;width:740px;height:700px;transform:scale({{ compScale }});transform-origin:0 0;">
       <div style="position:absolute;left:40px;top:20px;width:690px;height:640px;background:#E8E2FF;border-radius:46% 54% 40% 60% / 52% 44% 56% 48%;"></div>
       <div style="position:absolute;left:588px;top:-8px;width:120px;height:120px;border-radius:50%;background:#5B3DF5;"></div>
-      <div data-anim="rise" style="position:absolute;left:64px;top:112px;width:672px;height:426px;border-radius:11px;box-shadow:0 44px 70px -34px rgba(23,20,46,0.55), 0 2px 6px rgba(23,20,46,0.12);">
-        <div style="width:1200px;height:760px;transform:scale(0.56);transform-origin:0 0;"><dc-import name="MacWindow" pane="overview" hint-size="1200px,760px"></dc-import></div>
+      <div data-anim="rise" style="position:absolute;left:64px;top:112px;width:672px;height:426px;border-radius:11px;color-scheme:only light;box-shadow:0 8px 0 #17142E;">
+        <div style="width:1200px;height:760px;transform:scale(0.56);transform-origin:0 0;"><dc-import name="MacWindow" pane="overview" theme="light" hint-size="1200px,760px"></dc-import></div>
       </div>
-      <div data-anim="rise" data-delay="160" style="position:absolute;left:4px;top:290px;width:195px;height:410px;border-radius:28px;box-shadow:0 36px 50px -26px rgba(23,20,46,0.6);">
+      <div data-anim="rise" data-delay="160" style="position:absolute;left:4px;top:290px;width:195px;height:410px;border-radius:28px;color-scheme:only light;box-shadow:0 0 0 1.5px #17142E, 0 0 0 3px #7C7C84, 0 8px 0 2px #17142E;">
         <div style="width:390px;height:820px;transform:scale(0.5);transform-origin:0 0;"><dc-import name="PhoneScreen" screen="devices" hint-size="390px,820px"></dc-import></div>
       </div>
-      <svg width="740" height="700" viewBox="0 0 740 700" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;overflow:visible;">
-        <path data-anim="draw" d="M 80 286 C 20 190, 80 56, 200 58 C 260 59, 286 82, 286 110" fill="none" stroke="#17142E" stroke-width="2" stroke-linecap="round"></path>
-        <circle cx="80" cy="288" r="5" fill="#17142E"></circle>
-        <circle cx="286" cy="110" r="5" fill="#17142E"></circle>
+      <svg width="740" height="700" viewBox="0 0 740 700" aria-hidden="true" style="position:absolute;color-scheme:only light;left:0;top:0;pointer-events:none;overflow:visible;">
+        <path data-anim="draw" d="M 80 286 C 20 190, 80 56, 200 58 C 260 59, 286 82, 286 110" fill="none" stroke="#7B6CE0" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="80" cy="288" r="5" fill="#7B6CE0"></circle>
+        <circle cx="286" cy="110" r="5" fill="#7B6CE0"></circle>
         <circle data-anim="pulse" cx="200" cy="58" r="9" fill="#C6FF33" style="transform-box:fill-box;transform-origin:center;"></circle>
-        <circle cx="200" cy="58" r="9" fill="#C6FF33" stroke="#17142E" stroke-width="2"></circle>
+        <circle cx="200" cy="58" r="9" fill="#C6FF33" stroke="#7B6CE0" stroke-width="2"></circle>
       </svg>
     </div>
   </div>
@@ -330,7 +330,7 @@ class Component extends DCLogic {
   renderVals() {
     const w = this.state.w;
     const wide = w >= 1100, mid = w >= 760;
-    const compScale = Math.min(1, this.state.compW / 740);
+    const compScale = Math.min(1, this.state.compW / (mid ? 740 : 560));
     const scScale = this.state.scW / 1200;
     const TABS = [
       { label: 'Mirror & control', pane: 'mirror', kicker: 'Mirror & control', title: "Your phone's screen, in a Mac window.", body: "Click, scroll and type on your Mac and it happens on the phone. Android asks you to allow screen sharing on the phone each time you start.", chips: ['Three quality presets', 'Floating window', 'Save a still'] },
@@ -359,7 +359,7 @@ class Component extends DCLogic {
     return {
       compRef: this.compRef, scRef: this.scRef, diagRef: this.diagRef,
       heroCols: wide ? 'minmax(0,1fr) minmax(0,740px)' : 'minmax(0,1fr)',
-      compScale, compH: Math.round(700 * compScale) + 'px',
+      compScale, compH: Math.round(700 * compScale) + 'px', compClip: mid ? 'visible' : 'clip',
       tabs, tab: TABS[tab], activeTabId: 'feat-tab-' + tab,
       onTabKey: (e) => {
         const n = TABS.length; let i = tab;
