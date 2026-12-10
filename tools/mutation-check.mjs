@@ -125,7 +125,13 @@ const MUTANTS = [
   ["hero phone: the photo goes back to an arrow", "PhoneScreen.dc.html", "<img src=\"images/hero/phone-photo.webp\" alt=\"\" width=\"34\" height=\"34\" decoding=\"async\" style=\"width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none;\">", "<span style=\"width:34px;height:34px;font-family:'Material Symbols Rounded';\">north_east</span>", ['test/hero-phone.test.mjs']],
   ["hero phone: the lower third is empty again", "PhoneScreen.dc.html", "No other devices found on this Wi-Fi.", "", ['test/hero-phone.test.mjs']],
   ["hero phone: the light phone passes as the app itself", "PhoneScreen.dc.html", "Illustration styled after Sidekick for Android: ", "Sidekick for Android, ", ['test/hero-phone.test.mjs']],
-  ["hero phone: small screens cut the phone's ink base", "Home.dc.html", "compClip: mid ? 'visible' : 'clip visible',", "compClip: mid ? 'visible' : 'clip',", ['test/hero-phone.test.mjs']]
+  ["hero phone: small screens cut the phone's ink base", "Home.dc.html", "compClip: mid ? 'visible' : 'clip visible',", "compClip: mid ? 'visible' : 'clip',", ['test/hero-phone.test.mjs']],
+  ["copy: the home reply card is an SMS from a person again", "Home.dc.html", ">chat_bubble</span><div style=\"flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;\"><span style=\"font-size:12px;color:#9A9CA8;\">Chat \u00b7 Market crew", ">sms</span><div style=\"flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;\"><span style=\"font-size:12px;color:#9A9CA8;\">Messages \u00b7 Sam Okafor", ['test/public-copy-honesty.test.mjs']],
+  ["copy: support lists the SMS permission again", "Support.dc.html", "          { a: 'Contacts', mono: 'READ_CONTACTS',", "          { a: 'SMS', mono: 'READ_SMS \u00b7 RECEIVE_SMS \u00b7 SEND_SMS', b: 'Not in the Google Play version.' },\n          { a: 'Contacts', mono: 'READ_CONTACTS',", ['test/public-copy-honesty.test.mjs']],
+  ["copy: contacts are for messages again", "Support.dc.html", "b: 'Shows names instead of numbers in calls.'", "b: 'Shows names instead of numbers in messages and calls.'", ['test/public-copy-honesty.test.mjs']],
+  ["copy: the memory note lists messages again", "Support.dc.html", "I('Held in memory.', 'Notification text and clipboard", "I('Held in memory.', 'Messages, notification text and clipboard", ['test/public-copy-honesty.test.mjs']],
+  ["copy: download asks for messages permission again", "Download.dc.html", "notifications, photos, folders.", "notifications, messages, files.", ['test/public-copy-honesty.test.mjs']],
+  ["copy: the iPhone FAQ implies Sidekick reads messages", "Home.dc.html", "iOS doesn\\'t let an app read other apps\\' notifications,", "iOS doesn\\'t let apps read notifications, messages or the call log,", ['test/public-copy-honesty.test.mjs']]
 ];
 
 const skip = new Set(['.git', 'node_modules', 'dist']);
