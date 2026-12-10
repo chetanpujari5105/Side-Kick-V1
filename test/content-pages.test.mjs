@@ -109,14 +109,40 @@ test('home: SoftwareApplication data on the automated site with no rating or rev
   const home = read('Home.dc.html');
   const blocks = [...home.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(m => JSON.parse(m[1]));
   assert.equal(blocks.length, 1);
-  assert.equal(blocks[0]['@type'], 'SoftwareApplication');
-  assert.match(blocks[0].operatingSystem, /macOS 12/);
-  assert.ok(!('aggregateRating' in blocks[0]) && !('review' in blocks[0]), 'no rating markup without real ratings');
+  // One @graph: the website, its maker and the app, joined by @id.
+  const graph = blocks[0]['@graph'];
+  assert.deepEqual(graph.map(n => n['@type']), ['WebSite', 'Person', 'SoftwareApplication']);
+  const ids = new Set(graph.map(n => n['@id']));
+  for (const ref of [graph[0].publisher, graph[2].author, graph[2].publisher]) assert.ok(ids.has(ref['@id']), `${ref['@id']} points at a node in the graph`);
+  const app = graph[2];
+  assert.match(app.operatingSystem, /macOS 12/);
+  assert.ok(!('aggregateRating' in app) && !('review' in app), 'no rating markup without real ratings');
+  assert.deepEqual(app.sameAs, ['https://play.google.com/store/apps/details?id=com.chetan.connectsuite'], 'sameAs: the Play listing only');
+  // Shipped features only: nothing from the roadmap (webcam, microphone) and no texts.
+  assert.ok(app.featureList.length >= 5 && !/webcam|camera|microphone|SMS|text messages/i.test(app.featureList.join(' ')), 'featureList: shipped features only');
   // The Android app ships only on Google Play, and that build has no SMS: the home page must not offer texts.
   assert.ok(!/Your texts, at keyboard size|label: 'Messages'/.test(home));
   // No READ_CALL_LOG in that build, so Android gives it no caller's number: no caller names or "who's calling".
   assert.ok(!/who's calling|Lena Fischer/i.test(home));
   assert.equal(build('manual').status, 0);
   assert.ok(!read('Home.dc.html').includes('application/ld+json'), 'manual home: no structured data');
+  restoreLocal();
+});
+
+test('content pages: a BreadcrumbList on each, and a FAQPage on /faq with exactly the questions the page prints', () => {
+  const r = build('automated');
+  assert.equal(r.status, 0, r.stderr);
+  for (const p of PAGES) {
+    const html = read(p.file);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(m => JSON.parse(m[1]));
+    const crumbs = blocks.find(b => b['@type'] === 'BreadcrumbList');
+    assert.ok(crumbs, `${p.file}: BreadcrumbList`);
+    assert.deepEqual(crumbs.itemListElement.map(i => i.item), [ORIGIN + '/', ORIGIN + p.path], `${p.file}: Home, then the page`);
+    const faq = blocks.find(b => b['@type'] === 'FAQPage');
+    if (p.path !== '/faq') { assert.ok(!faq, `${p.file}: no FAQPage`); continue; }
+    const h2s = [...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map(m => m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>'));
+    assert.deepEqual(faq.mainEntity.map(q => q.name), h2s, '/faq: FAQPage questions = the page\'s questions, in order');
+    for (const q of faq.mainEntity) assert.ok(q.acceptedAnswer.text.length > 10, `/faq: an answer for "${q.name}"`);
+  }
   restoreLocal();
 });

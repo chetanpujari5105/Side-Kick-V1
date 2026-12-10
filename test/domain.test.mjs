@@ -132,3 +132,47 @@ test('manual build: no robots.txt, no sitemap.xml, no canonical, the share image
   }
   restoreLocal();
 });
+
+test('automated build: crawlers read the title, description and every page link without JavaScript; llms.txt; named bots share the * group', () => {
+  const r = build({ VERCEL: '1', SITE_MODE: 'automated', TURNSTILE_SITE_KEY: KEY, APP_ORIGIN: 'https://example.test' });
+  assert.equal(r.status, 0, r.stderr);
+  for (const [p, f, title] of PUBLIC_PAGES) {
+    const html = read(f);
+    const [head, body] = [html.split('</head>')[0], html.split('</head>')[1]];
+    assert.deepEqual([...head.matchAll(/<title>([^<]*)<\/title>/g)].map(m => m[1]), [title.replace(/&/g, '&amp;')], `${f}: one <title>, in the <head>`);
+    assert.ok(title.length <= 60, `${f}: title fits in a search result`);
+    assert.equal((head.match(/<meta name="description" content="[^"]{50,160}">/g) || []).length, 1, `${f}: one description, in the <head>`);
+    assert.ok(!/<title>|name="description"/.test(body), `${f}: nothing left in the <helmet> for the runtime to add twice`);
+    assert.ok(head.includes(`<meta property="og:url" content="https://example.test${p}">`), `${f}: og:url`);
+    // The crawler links sit after </x-dc> (the runtime only renders inside it), inside <noscript>.
+    const after = html.split('</x-dc>')[1];
+    assert.ok(after.includes('<noscript><nav aria-label="All Sidekick pages"'), `${f}: crawler links after </x-dc>`);
+    for (const c of contentPages()) assert.ok(after.includes(`<a href="${c.path}">`), `${f}: links ${c.path}`);
+  }
+  // Support is drawn entirely by its script: its words are in the HTML too, for crawlers without JavaScript.
+  const support = read('Support.dc.html').split('</x-dc>')[1];
+  for (const words of ['AP isolation', 'Notification access', 'Download/ConnectSuite', 'TLS 1.3']) assert.ok(support.includes(words), `Support static copy: ${words}`);
+  assert.ok(!/\{\{/.test(support), 'Support static copy: no {{ }}');
+  // robots.txt: the named crawlers are in the same group as *, so the download rule applies to them too.
+  const robots = read('robots.txt');
+  const group = robots.split(/\n(?=Allow: \/)/)[0];
+  assert.equal((robots.match(/^User-agent:/gm) || []).length, (group.match(/^User-agent:/gm) || []).length, 'robots.txt: one group');
+  for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Googlebot', 'Bingbot']) assert.match(group, new RegExp(`^User-agent: ${bot}$`, 'm'));
+  assert.equal((robots.match(/^Disallow: \/download\/$/gm) || []).length, 1);
+  // llms.txt: facts from the same sources, every content page, nothing from the roadmap.
+  const llms = read('llms.txt');
+  assert.match(llms, /^# Sidekick\n\n> /);
+  assert.match(llms, /macOS 12 \(Monterey\) or later/);
+  assert.match(llms, /Android 10 or later/);
+  for (const c of contentPages()) assert.ok(llms.includes(`](https://example.test${c.path})`), `llms.txt: ${c.path}`);
+  assert.ok(!/webcam|camera|microphone|macOS 11|Big Sur|\b(best|fastest|#1)\b/i.test(llms), 'llms.txt: shipped facts only, no superlatives');
+  restoreLocal();
+});
+
+test('manual build: no llms.txt and no crawler blocks (its pages stay as they were)', () => {
+  const r = build({ VERCEL: '1', SITE_MODE: 'manual', APP_ORIGIN: 'https://example.test' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(!has('llms.txt'));
+  for (const [, f] of PUBLIC_PAGES) assert.ok(!read(f).includes('All Sidekick pages') && !read(f).includes('og:url'), f);
+  restoreLocal();
+});

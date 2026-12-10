@@ -242,6 +242,7 @@ const INFO = (R, C) => [
     description: 'What you need, accounts and the cloud, texts and calls, developer options, reconnecting, and why macOS asks before the first launch: Sidekick, answered.',
     h1: 'Questions about Sidekick', nav: 'Questions',
     lead: 'The questions people ask before they install Sidekick, answered plainly.',
+    faq: [...homeFaq({ manual: false }), ...EXTRA_FAQ],
     sections: [...homeFaq({ manual: false }), ...EXTRA_FAQ].map(([q, a]) => S(q, P(esc(a))))
   },
   {
@@ -349,6 +350,7 @@ export function renderContentPage(page, pages, origin) {
 <link rel="icon" href="/favicon.ico">
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>${STYLE}</style>
+${contentJsonLd(page, origin)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -374,18 +376,56 @@ ${body}
 `;
 }
 
-// The home page's SoftwareApplication data (automated site). Real facts only: no rating or review markup until there
-// are real ratings to cite (the Play listing shows none yet).
+// Structured data for a content page: a BreadcrumbList (Home, then the page; /vs has no page of its own) and, on /faq,
+// a FAQPage with exactly the questions and answers the page prints.
+const ld = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+export function contentJsonLd(page, origin) {
+  const out = [ld({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
+      { '@type': 'ListItem', position: 2, name: page.nav, item: origin + page.path }
+    ]
+  })];
+  if (page.faq) out.push(ld({
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: page.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  }));
+  return out.join('\n');
+}
+
+// What the Play build does (positioning fact F5). Nothing on the roadmap goes here until it ships.
+export const FEATURES = [
+  'Android notifications on the Mac, with replies where the app allows',
+  'Calls on the Mac: dial, answer or decline (call audio stays on the phone)',
+  'Browse the phone’s photos and videos from the Mac',
+  'Send files both ways between Android and Mac',
+  'Shared clipboard between Android and Mac',
+  'Media controls for what plays on the phone',
+  'Screen mirroring with tap, swipe and typing from the Mac'
+];
+
+// The home page's structured data (automated site): one @graph of the website, its maker and the app, joined by @id.
+// Real facts only: no rating or review markup until there are real ratings to cite (the Play listing shows none yet),
+// and sameAs names only the Google Play listing.
 export function softwareJsonLd(origin) {
   const R = releases(), C = siteConfig();
-  const data = {
-    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Sidekick',
-    description: 'Puts your Android phone on your Mac: notifications with replies, calls, photos, files both ways, clipboard and screen mirroring, over your own Wi-Fi.',
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: `macOS (Apple silicon), ${R.mac.minOS}; Android, ${R.android.minOS}`,
-    url: origin + '/', downloadUrl: R.android.storeUrl, softwareVersion: R.version,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-    author: { '@type': 'Person', name: C.publisher }
-  };
-  return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+  const id = (k) => `${origin}/#${k}`;
+  return ld({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': id('website'), url: origin + '/', name: 'Sidekick', inLanguage: 'en', publisher: { '@id': id('person') } },
+      { '@type': 'Person', '@id': id('person'), name: C.publisher, url: origin + '/about' },
+      {
+        '@type': 'SoftwareApplication', '@id': id('app'), name: 'Sidekick',
+        description: 'Puts your Android phone on your Mac: notifications with replies, calls, photos, files both ways, clipboard and screen mirroring, over your own Wi-Fi.',
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: `macOS (Apple silicon), ${R.mac.minOS}; Android, ${R.android.minOS}`,
+        url: origin + '/', downloadUrl: R.android.storeUrl, softwareVersion: R.version, featureList: FEATURES,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+        author: { '@id': id('person') }, publisher: { '@id': id('person') },
+        sameAs: [R.android.storeUrl]
+      }
+    ]
+  });
 }
