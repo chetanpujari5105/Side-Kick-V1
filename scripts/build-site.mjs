@@ -20,7 +20,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { signupFormHtml, FORM_STYLE } from '../server/pages.mjs';
 import { resolveMode, stripRegions, manualLeaks } from './site-modes.mjs';
-import { PUBLIC_PAGES, DEFAULT_ORIGIN, siteOrigin, robotsTxt, sitemapXml, seoHead } from './seo.mjs';
+import { PUBLIC_PAGES, DEFAULT_ORIGIN, siteOrigin, robotsTxt, sitemapXml, seoHead, crawlNav, supportStatic, llmsTxt } from './seo.mjs';
 import { contentPages, renderContentPage } from './content-pages.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -95,7 +95,16 @@ for (const f of pages) {
   html = html.replace(/<!-- DESIGN-REVIEW[\s\S]*?<!-- \/DESIGN-REVIEW -->\n?/, '');
   html = html.replace(/<!-- NOJS-FORM[\s\S]*?<!-- \/NOJS-FORM -->/, manual ? '' : `<noscript><style>${scoped}</style><div class="skf"><h2 style="margin:0 0 8px;font:800 34px/1 'Bricolage Grotesque',sans-serif;">Get Sidekick</h2><p>This form works without JavaScript, but the human check that protects it doesn't: sending it will ask you to turn JavaScript on.</p>${signupFormHtml()}</div></noscript>`);
   const pub = PUBLIC_PAGES.find(([, file]) => file === f);
-  if (!manual && pub) { try { html = seoHead(html, origin, pub[0]); } catch (e) { fail(`${f}: ${e.message}`); } }
+  if (!manual && pub) {
+    try { html = seoHead(html, origin, pub[0]); } catch (e) { fail(`${f}: ${e.message}`); }
+    // After </x-dc>, so the runtime never renders it (it reads the template from inside <x-dc> only).
+    if (html.split('</x-dc>').length !== 2) fail(`${f}: expected exactly one </x-dc> for the crawler links`);
+    let extra = crawlNav();
+    if (f === 'Support.dc.html') {
+      try { extra = supportStatic(html, fs.readFileSync(cfgPath, 'utf8'), fs.readFileSync(path.join(OUT, 'data/releases.js'), 'utf8')) + '\n' + extra; } catch (e) { fail(`${f}: ${e.message}`); }
+    }
+    html = html.replace('</x-dc>', () => '</x-dc>\n' + extra);
+  }
   if (!manual && !local && ANALYTICS_PAGES.includes(f)) {
     if (html.split('</head>').length !== 2) fail(`${f}: expected exactly one </head> for the analytics script`);
     html = html.replace('</head>', ANALYTICS_TAG + '\n</head>');
@@ -106,6 +115,7 @@ for (const f of pages) {
 if (!manual) {
   fs.writeFileSync(path.join(OUT, 'robots.txt'), robotsTxt(origin));
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemapXml(origin));
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), llmsTxt(origin));
   // Server-rendered guides, comparisons, FAQ, install, changelog, press and about (scripts/content-pages.mjs). Each is
   // served at its clean address by a vercel.json rewrite; test/content-pages.test.mjs keeps the two lists equal.
   const content = contentPages();
