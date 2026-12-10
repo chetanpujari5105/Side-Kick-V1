@@ -46,8 +46,8 @@
         </div>
       </div>
       <div style="display:flex;gap:10px;">
-        <div style="flex:1;display:flex;gap:8px;align-items:center;"><span style="width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:16px;color:#9A9CA8;overflow:hidden;">wifi</span><div style="display:flex;flex-direction:column;"><span style="font-size:10.5px;color:#6B6E7A;">Address</span><span style="font-size:12px;font-family:'JetBrains Mono',monospace;">192.168.1.10</span></div></div>
-        <div style="flex:1;display:flex;gap:8px;align-items:center;"><span style="width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:16px;color:#9A9CA8;overflow:hidden;">lock</span><div style="display:flex;flex-direction:column;"><span style="font-size:10.5px;color:#6B6E7A;">Security</span><span style="font-size:12px;">TLS 1.3</span></div></div>
+        <div style="flex:1;display:flex;gap:8px;align-items:center;"><span style="width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:16px;color:#9A9CA8;overflow:hidden;">wifi</span><div style="display:flex;flex-direction:column;"><span style="font-size:10.5px;color:#8E919D;">Address</span><span style="font-size:12px;font-family:'JetBrains Mono',monospace;">192.168.1.10</span></div></div>
+        <div style="flex:1;display:flex;gap:8px;align-items:center;"><span style="width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:16px;color:#9A9CA8;overflow:hidden;">lock</span><div style="display:flex;flex-direction:column;"><span style="font-size:10.5px;color:#8E919D;">Security</span><span style="font-size:12px;">TLS 1.3</span></div></div>
       </div>
     </div>
     <div style="display:flex;gap:8px;padding:12px 16px;">
@@ -60,7 +60,7 @@
         <div style="height:52px;display:flex;align-items:center;gap:12px;border-top:1px solid rgba(255,255,255,0.06);">
           <span style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:18px;color:#9A9CA8;overflow:hidden;">{{ r.icon }}</span>
           <div style="flex:1;display:flex;flex-direction:column;min-width:0;"><span style="font-size:13px;font-weight:500;">{{ r.title }}</span><span style="font-size:11px;color:#9A9CA8;">{{ r.detail }}</span></div>
-          <span style="font-size:11px;color:#6B6E7A;">{{ r.ago }}</span>
+          <span style="font-size:11px;color:#8E919D;">{{ r.ago }}</span>
         </div>
       </sc-for>
     </div>
@@ -157,7 +157,7 @@ class Component extends DCLogic {
         {icon:'link',title:'Connected',detail:'Studio MacBook',ago:'32 min'}
       ],
       feed: [
-        {icon:'sms',app:'Messages',ago:'now',title:'Sam Okafor',body:'Are we still on for Saturday?',canReply:true},
+        {icon:'chat_bubble',app:'Chat',ago:'now',title:'Market crew',body:'Are we still on for Saturday?',canReply:true},
         {icon:'schedule',app:'Calendar',ago:'6 min',title:'Design review',body:'In 15 minutes · Room 3',canReply:false},
         {icon:'mail',app:'Mail',ago:'23 min',title:'Priya Nair',body:'Invoice #2041 attached',canReply:true},
         {icon:'chat_bubble',app:'Chat',ago:'1 h',title:'Book club',body:'Lena: chapter 9 was wild',canReply:true},
