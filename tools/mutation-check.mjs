@@ -131,7 +131,9 @@ const MUTANTS = [
   ["copy: contacts are for messages again", "Support.dc.html", "b: 'Shows names instead of numbers in calls.'", "b: 'Shows names instead of numbers in messages and calls.'", ['test/public-copy-honesty.test.mjs']],
   ["copy: the memory note lists messages again", "Support.dc.html", "I('Held in memory.', 'Notification text and clipboard", "I('Held in memory.', 'Messages, notification text and clipboard", ['test/public-copy-honesty.test.mjs']],
   ["copy: download asks for messages permission again", "Download.dc.html", "notifications, photos, folders.", "notifications, messages, files.", ['test/public-copy-honesty.test.mjs']],
-  ["copy: the iPhone FAQ implies Sidekick reads messages", "Home.dc.html", "iOS doesn\\'t let an app read other apps\\' notifications,", "iOS doesn\\'t let apps read notifications, messages or the call log,", ['test/public-copy-honesty.test.mjs']]
+  ["copy: the iPhone FAQ implies Sidekick reads messages", "Home.dc.html", "iOS doesn\\'t let an app read other apps\\' notifications,", "iOS doesn\\'t let apps read notifications, messages or the call log,", ['test/public-copy-honesty.test.mjs']],
+  ["share image: home says the image is 1080 wide", "Home.dc.html", "<meta property=\"og:image:width\" content=\"1200\">", "<meta property=\"og:image:width\" content=\"1080\">", ['test/og-image.test.mjs']],
+  ["share image: support describes it without the headline", "Support.dc.html", "<meta property=\"og:image:alt\" content=\"Sidekick: Your Android phone, on your Mac.\">", "<meta property=\"og:image:alt\" content=\"Sidekick\">", ['test/og-image.test.mjs']]
 ];
 
 const skip = new Set(['.git', 'node_modules', 'dist']);
