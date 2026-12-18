@@ -4,7 +4,7 @@
   "mac": {
     "minOS": "macOS 12 (Monterey) or later",
     "betaDriveUrl": "https://drive.google.com/drive/folders/1dKfJlOaXiSCCwgYlXflQ8HTDWv8lIbhL",
-    "directUrl": null,
+    "directUrl": "https://github.com/chetanpujari5105/SIDEkick-website/releases/download/v2.1.3/Sidekick-2.1.3-arm64.dmg",
     "builds": {
       "arm64": {
         "label": "Apple silicon",
